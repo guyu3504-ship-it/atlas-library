@@ -1,0 +1,158 @@
+{
+  "updatedAt": "2026-12-09",
+  "entries": [
+    {
+      "id": "ideas",
+      "category": "创意与内容",
+      "title": "我们的创意图鉴",
+      "subtitle": "保留灵感，继续展开",
+      "description": "原话、整理要点、定位设想与待确认问题，收在同一处。",
+      "url": "library/ideas/index.html",
+      "type": "持续记录"
+    },
+    {
+      "id": "creators",
+      "category": "创意与内容",
+      "title": "YouTube 个人 IP 图鉴",
+      "subtitle": "50 位创作者 · 10 个方向",
+      "description": "比较内容循环、个人风格、商业路径及制作负担。",
+      "url": "library/creators/index.html",
+      "type": "交互图鉴"
+    },
+    {
+      "id": "teachers",
+      "category": "创意与内容",
+      "title": "教学博主图鉴",
+      "subtitle": "跨领域教学 · 成长与幸福",
+      "description": "研究教学账号怎样讲清问题、组织选题，并形成持续内容。",
+      "url": "library/teachers/index.html",
+      "type": "交互图鉴"
+    },
+    {
+      "id": "art",
+      "category": "美术与视觉",
+      "title": "独立游戏美术风格图鉴",
+      "subtitle": "角色 · 环境 · 界面 · 动画",
+      "description": "从具体作品进入，查看画面构成、素材表现和风格差异。",
+      "url": "library/art/index.html",
+      "type": "交互图鉴"
+    },
+    {
+      "id": "appreciation",
+      "category": "游戏与玩法",
+      "title": "游戏鉴赏台",
+      "subtitle": "Fable × Codex",
+      "description": "按来源与关键词浏览游戏案例，跳转到原作品继续研究。",
+      "url": "library/GameAppreciation/index.html",
+      "type": "案例入口"
+    },
+    {
+      "id": "dossiers",
+      "category": "游戏与玩法",
+      "title": "游戏拆解图鉴",
+      "subtitle": "玩法机制与制作顺序",
+      "description": "六个研究入口，连接交互拆解、纸面推演与工程蓝图。",
+      "url": "library/Game-Dossier-Atlas/index.html",
+      "type": "研究总览"
+    },
+    {
+      "id": "freshwomen",
+      "category": "作品研究",
+      "title": "FreshWomen 第一季研究年鉴",
+      "subtitle": "剧情结构 · 人物关系 · 资产",
+      "description": "从总览进入人物图鉴、剧情画布、纸上试玩和顾客研究。",
+      "url": "library/ShanheReskin/season-dossier/index.html",
+      "type": "深度拆解"
+    },
+    {
+      "id": "mile-high-club",
+      "category": "作品研究",
+      "title": "Mile High Club 航线拆解",
+      "subtitle": "航班经营与系统关联",
+      "description": "研究订单、员工、评级与解锁，再对照双作分析。",
+      "url": "library/Mile-High-Club-Dossier/index.html",
+      "type": "深度拆解"
+    },
+    {
+      "id": "happy-endings",
+      "category": "作品研究",
+      "title": "Happy Endings 经营拆解",
+      "subtitle": "订单 · 员工 · 店铺成长",
+      "description": "沿一次经营行为，查看资源变化、课程与自动经营。",
+      "url": "library/Happy-Endings-Dossier/index.html",
+      "type": "深度拆解"
+    },
+    {
+      "id": "punish",
+      "category": "作品研究",
+      "title": "惩戒魅魔 游戏总分析",
+      "subtitle": "营救 · 装备 · 领地与远征",
+      "description": "从玩家行为追到系统反馈、资产组织和制作顺序。",
+      "url": "library/SheWillPunishThem-Dossier/index.html",
+      "type": "深度拆解"
+    },
+    {
+      "id": "qunxia",
+      "category": "游戏与玩法",
+      "title": "群侠传：幸存者",
+      "subtitle": "项目蓝图",
+      "description": "查看一局的推进方式、系统依赖及开发阶段。",
+      "url": "library/Game-Dossier-Atlas/readers/qunxia.html",
+      "type": "工程蓝图"
+    },
+    {
+      "id": "slotbound",
+      "category": "游戏与玩法",
+      "title": "Slotbound 转运军团",
+      "subtitle": "系统分析与开发顺序",
+      "description": "拆开转动、微调、组军与自动战斗的工作关系。",
+      "url": "library/Game-Dossier-Atlas/readers/slotbound.html",
+      "type": "工程蓝图"
+    },
+    {
+      "id": "choice-market",
+      "category": "市场与选型",
+      "title": "近五年选择导向游戏市场图鉴",
+      "subtitle": "研究长图",
+      "description": "保留原始研究图，支持在手机打开原图放大查看。",
+      "url": "library/choice-market/index.html",
+      "type": "静态长图"
+    },
+    {
+      "id": "romance-market",
+      "category": "市场与选型",
+      "title": "三维成人恋爱游戏市场图鉴",
+      "subtitle": "50 部作品 · 研究长图",
+      "description": "浏览原有市场研究图，放大查看作品与分类。",
+      "url": "library/romance-market/index.html",
+      "type": "静态长图"
+    },
+    {
+      "id": "pixel-horde",
+      "category": "美术与视觉",
+      "title": "像素群战美术方向图鉴",
+      "subtitle": "视觉方向参考",
+      "description": "翻看已有像素群战视觉方案，对比整体画面方向。",
+      "url": "library/art-directions/pixel-horde-atlas-directions.html",
+      "type": "视觉参考"
+    },
+    {
+      "id": "business-pixel",
+      "category": "美术与视觉",
+      "title": "商业像素美术方向",
+      "subtitle": "视觉方向参考",
+      "description": "浏览已有商业像素方案，研究素材与场景表现。",
+      "url": "library/art-directions/business-pixel-directions.html",
+      "type": "视觉参考"
+    },
+    {
+      "id": "platform-art",
+      "category": "美术与视觉",
+      "title": "平台游戏美术方向",
+      "subtitle": "视觉方向参考",
+      "description": "查看平台游戏已有视觉方案，比较整体风格。",
+      "url": "library/art-directions/platform-art-directions.html",
+      "type": "视觉参考"
+    }
+  ]
+}

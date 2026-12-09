@@ -1,0 +1,28 @@
+(() => {
+const pages={home:'总览',canvas:'导演画布',paper:'纸面推演',rules:'经营规则',story:'员工与课程',extras:'自动化与成就',assets:'美术与资产',budget:'制作预算',evidence:'证据'};
+const link=(route,title)=>'<a href="#'+route+'">'+title+' ↗</a>';
+function home(h){
+ h.innerHTML='<section class="hero"><div><span class="eyebrow">LATE NIGHT STUDIOS　/　Windows 1.0.23</span><h1>Happy Endings</h1><h2>前台的一单，怎样变成第二间房？</h2><p>你在 Lustia 的 Sin Quarter 经营一家店。新档只有接待员，钱包、书页和已购房间都从零开始。你先亲自接客，再决定把第一笔收入花在房间、员工还是下一轮成长上。</p><div class="actions"><a class="btn primary" href="#paper">走一遍同单两种结果 →</a><a class="btn" href="#canvas">看全作导演画布</a></div></div></section>'+
+ '<div class="metrics"><div><b>5</b><small>个店级，读取本轮累计营业额</small></div><div><b>46 + 5</b><small>通用课程 + 传奇员工专属课程</small></div><div><b>8</b><small>个已发布转生阶段</small></div><div><b>20</b><small>项本机定义的 Steam 成就</small></div></div>'+
+ '<section class="section"><span class="eyebrow">一笔收入要记两次</span><h2>钱包决定付不付得起，营业额决定让不让买</h2><p>取同一个可复核的经营快照：已有一间房，手上有 5,000，本轮营业额为 24,990。有客人带来一张四点订单。两条路回到同一间大厅，都会点击同一个购房按钮。</p><div class="grid"><a class="card tile" href="#paper"><h3>命中 2 个，赚 8</h3><p>本轮累计到 24,998，仍在第一店级。一间房已达上限，即使钱包有 5,008，第二间也买不下。</p></a><a class="card tile" href="#paper"><h3>命中 4 个，赚 17</h3><p>累计到 25,007，店级自动提升。此时可以花 5,000 买第二间，购后钱包剩 17。</p></a></div><p class="note">对照固定了普通客人、基础课程、初始连击和随机因子。两笔小费均已用此版本原函数在隔离进程复算。'+link('evidence','查看原函数见证')+'</p></section>'+
+ '<section class="section"><h2>店铺的三条成长线</h2><div class="grid">'+[
+ ['canvas/room','扩张产能','先确认店级、房间上限和购置价，再看服务人员及订单能否衔接。一次按点的收益会影响后续并行能力。'],
+ ['story','培训具体员工','课程前置读取这位员工已经学过的项目，书页是另一个条件。选中一门课即可反查前置与后继，也能定位 Aurelia 的专属课程。'],
+ ['extras','把手动工作交出去','前台自动服务、房间自动接单和离线收益各有触发条件。试算一分钟与八小时的边界，再查一个成就是在哪一步发放的。']
+ ].map(([k,t,p])=>'<a class="card tile" href="#'+k+'"><h3>'+t+' ↗</h3><p>'+p+'</p></a>').join('')+'</div></section>'+
+ '<section class="section evrow"><article class="card"><span class="eyebrow">设计判断 · 中置信</span><h2>最有力的反馈发生在回大厅时</h2><p>前台把表现压缩为即时小费。接近店级门槛时，同一次表现又会改变下一步可以买什么。玩家在短时间里先得到手感反馈，再得到经营反馈。</p><p>最容易看错的是现金、累计营业额和可用房间数。玩家已经攒够房价时，仍可能被容量挡下。可以用纸推对照上限提示，再判断界面是否解释充分。</p>'+link('rules','检查运营门槛')+'</article><article class="card"><span class="eyebrow">制作判断 · 需用样片校准</span><h2>51 门服务不等于 51 套完整角色</h2><p>先定义动作帧和角色层的配合，再复用身体、发型、脸和服装。逐文件清单显示桌面与移动端有大批字节相同的资源。按文件数逐件报价会把这些资源重复计费。</p>'+link('assets','查看帧数、时长与重复引用')+'　'+link('budget','按工种估算')+'</article></section>'+
+ '<details class="card section"><summary>原创机制迁移卡 · 一次表现带来下一班次的选择</summary><p><b>原作观察</b>　同一单同时写入现金与本轮累计收入，回到同一大厅后得出不同购房结果。</p><p><b>保留的体验</b>　短操作产生眼前可见的收益，并改变下一个可以做的决定。</p><p><b>独立测试设定</b>　在一间深夜修理铺，玩家为旧收音机调频。快修能留出时间接下一单，完整校准会增加长期信誉并开放预约工位。两条路线均回到排班台。</p><p><b>验收</b>　只增加调频表、信誉记录与工位按钮三种反馈，让试玩者先预测下班时哪项行动能用，再走两条路核对。</p></details>';
+}
+function evidence(h){
+ h.innerHTML='<span class="eyebrow">版本、来源与可复核范围</span><h1>证据与验收</h1><p>本机 Steam App 4689440，Windows Build 26984145。应用包标记 1.0.23，桌面外壳为 Electron，画面使用 Phaser。商店署名开发与发行为 Late Night Studios。</p><div class="grid"><article class="card"><h3>本机原版前端 · 隔离观察</h3><p>在临时浏览器会话中直接载入本机 ASAR 的原版页面和脚本，选择语言、关闭世界观与教学说明、接受第一位客人，再让计时自然耗尽。观察到现金保持 0、连击倍率为 ×1.00。两次独立开场分别出现了 4 点和 3 点订单。</p><p>这个观察覆盖新档开场和零命中结果。玩家当前存档与 Steam 联机状态均未用于验证。截图中的 7/20 是玩家账户当时显示的成就进度。</p><a href="../../notes/evidence.html">原版前端观察记录</a></article><article class="card"><h3>原作函数 · 隔离调用</h3><p>从本版资源包读取收益、入账、升档和买房函数，在人工快照中固定随机输入，分别输入零、二、四个命中。核对钱包、累计收入、房数、店级与连击计数。置信度高。</p><a href="../../notes/evidence.html">三组原函数结果</a>　<a href="../../notes/evidence.html">函数名、字节位置与哈希</a></article><article class="card"><h3>外部来源与版本边界</h3><p>官方介绍用于核对题材、开发者和商店所说的“40+”内容范围。51 项服务是本版本两张服务定义表的计数。社区上传作品、推广用的其他游戏片段和测试入口不作为主线。</p><a href="https://store.steampowered.com/app/4689440/Happy_Endings/" target="_blank" rel="noopener">Steam 开发者商店页 ↗</a></article></div>'+
+ '<section class="section"><h2>新档中实际出现的两个界面</h2><div class="shots"><figure><a href="media/first-visit.jpg"><img src="media/first-visit.jpg" alt="隔离运行原版前端时出现的入场说明"></a><figcaption>首次入场说明，交代店主、员工与检查员公会。</figcaption></figure><figure><a href="media/guest-request.png"><img src="media/guest-request.png" alt="第一位客人的接单卡片"></a><figcaption>前台来客弹窗同时提供忽略与接受。</figcaption></figure></div></section>'+
+ '<section class="section grid"><article class="card"><h3>结构和路线</h3><p>宏观图有 16 个研究节点、24 条有向边。结构上从入口可达 16 个节点。微观购房推演另有 8 个节点和 8 条边，2 条见证按同一模型逐步执行。研究画布的边数不能作为全作所有操作序列的分母。</p><a href="../../notes/evidence.html">宏观审计</a>　<a href="../../notes/evidence.html">推演审计</a>　<a href="../../notes/evidence.html">两条回放</a></article><article class="card"><h3>素材与成本</h3><p>资源包列有 17,367 个文件。文件数、去重内容、基础动作帧位和实际播放时长各有独立口径。价格和人日为原创同类项目的情景估算，原团队成本未知。</p><a href="../../notes/evidence.html">盘点依据</a>　<a href="../../notes/evidence.html">逐文件哈希 CSV</a></article><article class="card"><h3>尚未实机走完的部分</h3><p>后期招募、随机掉落分布、全部转生和网络社区功能没有逐轮游玩记录。图中给出本机配置与函数核对到的条件，20 项成就按本地触发逻辑整理。已发布的最高转生阶段仍允许继续营业。</p>'+link('story','定位阶段与前置')+'</article></section>';
+}
+function show(){const [name,part]=location.hash.slice(1).split('/');const key=Object.hasOwn(pages,name)?name:'home';
+ const host=document.getElementById('main');host.replaceChildren();document.title=pages[key]+' · Happy Endings 经营拆解';
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo({top:0,behavior:'instant'});
+ const render={home,canvas:window.renderCanvas,paper:window.renderPaper,rules:window.renderRules,story:window.renderStory,extras:window.renderExtras,assets:window.renderAssets,budget:window.renderBudget,evidence};render[key](host,part);
+}
+document.querySelector('.skip').onclick=e=>{e.preventDefault();document.getElementById('main').focus()};window.addEventListener('hashchange',show);show();
+})();

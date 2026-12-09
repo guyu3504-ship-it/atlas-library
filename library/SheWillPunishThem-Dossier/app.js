@@ -1,0 +1,24 @@
+window.escapeHTML=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+window.head=(title,sub)=>'<div class="pagehead"><div><span class="eyebrow">She Will Punish Them　/　系统拆解</span><h1>'+title+'</h1><p>'+sub+'</p></div></div>';
+function home(h){
+ const G=GRAPH,n=G.nodes.length,m=G.edges.length;
+ h.innerHTML='<section class="hero"><div><span class="eyebrow">L2 GAMES　/　WINDOWS BUILD 10555464</span><h1>惩戒魅魔</h1><p class="en">She Will Punish Them</p><p>你扮演一名住在宫殿里的魅魔。出门可以攻打据点、营救同伴或争夺城池。回宫时，战利品该给谁、下次带谁出征，又成了下一轮的决定。</p><div class="actions"><a class="btn primary" href="#canvas">打开导演画布 →</a><a class="btn" href="#expedition">走一遍营救远征</a></div></div></section>'+
+ '<div class="metrics"><div><strong>'+n+' / '+m+'</strong><span>研究画布的节点 / 有向连接</span></div><div><strong>6 + 1</strong><span>具名营救同伴 + 初始同伴</span></div><div><strong>83</strong><span>主宫殿地图的地点对象</span></div><div><strong>49</strong><span>构建表中的场景入口</span></div></div>'+
+ '<section class="section"><span class="eyebrow">从玩家的一次决定读起</span><h2>同一张地图，三种不同的胜利</h2><div class="grid">'+[
+ ['battle','普通据点','进入据点后，首领是否死亡决定这条胜利分支。装备、技能与队伍影响的是你怎样走到那一步。','canvas/camp'],
+ ['party','营救同伴','救出 Mirena 之后，结算发放这个具体角色。下次打开地图，原来的救援图标随队伍状态改变。','canvas/rescue'],
+ ['map','攻城与守城','占领写入世界状态。过几天再打开地图，它可能变成需要赶回去防守的地点。','canvas/fort']
+ ].map(r=>'<a class="card plate" href="#'+r[3]+'"><img src="media/'+r[0]+'.jpg" alt="" loading="lazy"><div><h3>'+r[1]+' ↗</h3><p>'+r[2]+'</p></div></a>').join('')+'</div><p class="note">配图为开发者商店图册中的战斗、队伍与地图画面，用于辨认对应界面。<a href="../../notes/evidence.html">图像出处</a></p></section>'+
+ '<section class="section"><span class="eyebrow">一次远征怎样接上下次远征</span><h2>从出发到回宫</h2><div class="tablewrap"><table><thead><tr><th>玩家眼前的问题</th><th>这个决定改变什么</th><th>进入哪一页</th></tr></thead><tbody>'+
+ [['出门前带谁？','Kira 随初始军队加入。具名同伴与普通随从分别管理；随从参战开关不会清空名册。','canvas/party','队伍编成'],['地图上为什么看不到某个地点？','需要同时核对人物等级差、地点类型、事件与同伴状态。可以用同一个事件反复测试 2 级和 3 级。','play/visibility','地图可见性'],['胜利后，这件货该留下吗？','物品类别与交易技能一起决定回收金额。宝物与普通装备在同一标价下也有不同结果。','play/sale','交易对照'],['下次回宫多了什么？','一位可培养的同伴、一件装备、一个能布置的住所，分别扩展队伍、战力与展示。','direction','镜头与制作'],['这套循环怎样估算成本？','从可玩的纵向切片反推原创资产规格，分别计算共享基础、各模块增量和全案去重成本。','production','制作估算']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td><a href="#'+r[2]+'">'+r[3]+' ↗</a></td></tr>').join('')+'</tbody></table></div></section>'+
+ editorial()+'<section class="section"><div class="strip"><strong>主循环以外</strong>　生存竞技场、商人、成就和召唤各自有独立规则。 <a href="#fieldguide">打开专项玩法档案 →</a></div></section><section class="section grid"><article class="card"><span class="eyebrow">只想先看懂一个差异</span><h3>15 级的 Nova Palace</h3><p>把人物等级从 15 改为 14，再把水晶从 1,000 改为 999。两次失败发生在不同步骤。旧公告中写的 10 级在这里会给出错误预期。</p><a href="#play/nova">用同一起点对照 A / B →</a></article><article class="card"><span class="eyebrow">原作与原创之间</span><h3>能移植的是决定和反馈</h3><p>一次行动同时改变短期收益和长期状态，随后用可见变化反馈给玩家。原创设计可以换成自己的目标、角色、资源和规则，用一轮试玩检查玩家能否说出自己改变了什么。</p><a href="#production">看切片的工种与验收 →</a></article><article class="card"><span class="eyebrow">取证范围</span><h3>本机画面、程序和公开录像</h3><p>实际启动验证到主菜单；规则判断来自本机安装包，场内操作画面来自开发者录像。可走营救远征的两条路线，另有八个规则情境。全作所有玩家路径没有已知分母。</p><a href="#evidence">复核依据与置信度 →</a></article></section>';
+}
+const pages={home:'总览',expedition:'营救远征',fieldguide:'专项玩法',canvas:'导演画布',play:'纸面推演',world:'世界地点',assets:'资产档案',direction:'镜头与制作',production:'制作估算',evidence:'证据与范围'};
+function route(){
+ const raw=location.hash.slice(1),[page='home',param]=raw?raw.split('/'):['home'];let key=Object.hasOwn(pages,page)?page:'home';
+ const host=document.getElementById('content');document.title=pages[key]+' · 惩戒魅魔游戏总分析';document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+({expedition:'play',fieldguide:'world'}[key]||key))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});host.replaceChildren();window.scrollTo({top:0,behavior:'instant'});
+ if(key==='home')home(host);else if(key==='expedition')renderExpedition(host);else if(key==='fieldguide')renderFieldguide(host);else if(key==='canvas')renderCanvas(host,param);else if(key==='play')renderPlay(host,param);else if(key==='world'||key==='assets')renderLibrary(host,key);else if(key==='production')renderProduction(host,param);else if(key==='direction')renderDirection(host);else renderEvidence(host,param);
+ if(key==='world'){const nav=document.createElement('p');nav.className='strip';const link=document.createElement('a');link.href='#fieldguide';link.textContent='查阅生存竞技场、商人、成就与召唤 →';nav.append(link);host.append(nav)}
+}
+document.querySelector('.skip').addEventListener('click',event=>{event.preventDefault();document.getElementById('content').focus()});
+window.addEventListener('hashchange',route);route();
