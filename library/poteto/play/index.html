@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2329">
+<title>晚风邮局 · 大神 AI 图鉴｜15 关制作人体验</title>
+<meta name="description" content="动手调一盏灯、试一段演出、揪出一个漏洞。用一家海边邮局，亲手体验 15 个 AI 游戏开发方法。"><meta property="og:title" content="晚风邮局｜15 关 AI 游戏制作体验"><meta property="og:description" content="拖动看光线，敲铃试反应，暂停写反馈。挑出适合你的工作流。">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+:root{--paper:#fff3d9;--gold:#ffcf81;--muted:#adc3bf;--blue:#83d9c5;--line:#355057;--ink:#10272c;--metal:#1d3b40;--bg:#0d2329}
+body{font:16px/1.56 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--paper);background:radial-gradient(ellipse at 24% 10%,#20454a,transparent 64%),var(--bg);min-height:100vh;margin:0}
+button,input,textarea{font:inherit;color:inherit}button,a,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}button{background:none;border:0;padding:0}a{color:var(--blue);text-underline-offset:4px}a:hover{color:var(--gold)}:focus-visible{outline:3px solid #ffde99;outline-offset:3px}h1,h2,h3,p,ul{margin:0}button:disabled{opacity:.45;cursor:default}button{transition:background .18s,color .18s,border-color .18s,transform .12s}button:not(:disabled):active{transform:scale(.97)}[hidden]{display:none!important}
+.wrap{width:min(1250px,94%);margin:auto}.row,.line,.buttons,.brand,.name,.stagehead,header .wrap,nav{display:flex;align-items:center;gap:10px}.line,.stagehead,header .wrap{justify-content:space-between}.buttons{flex-wrap:wrap;gap:8px}.icon{width:19px;height:19px;flex-shrink:0;vertical-align:-4px}.quiet,.muted,.sub{color:var(--muted)}.small,small{font-size:13px}.gold{color:var(--gold)}b{font-weight:670}
+header{background:#0c2126af;border-bottom:1px solid var(--line)}header .wrap{min-height:74px}.brand{text-decoration:none;color:var(--paper);gap:13px}.stamp{width:41px;height:41px;flex-shrink:0}h1{font-size:20px;letter-spacing:.05em;font-family:Georgia,"Songti SC","SimSun",serif}.brand small{display:block;color:var(--muted);font:600 10px/1.35 system-ui;letter-spacing:2.3px}.headbtn,.btn,.pill{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:42px;font-weight:620;font-size:14px;border:1px solid #46656a;border-radius:13px;padding:8px 14px;background:#1b383d;color:var(--paper);text-decoration:none}
+.headbtn{border-radius:30px;background:#203c4266}.headbtn:hover,.btn:not(:disabled):hover,.pill:hover,.fav:hover{background:#32565b}.headbtn[aria-pressed=true],.btn[aria-pressed=true],.pill[aria-pressed=true],.active-choice{border-color:var(--gold);background:#493f2c;color:#ffda92}
+.navtop{margin:23px 0 15px}.chapter,.eyebrow,.num{font-size:12px;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}.chapter em{font:italic 17px Georgia;color:var(--gold);margin-right:9px}.progress{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}.progress b{color:var(--paper);font-variant-numeric:tabular-nums}.bar{display:flex;gap:5px}.bar span{height:6px;width:18px;background:#385159;border-radius:6px}.bar .done{background:var(--blue)}.bar .here{background:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(360px,1fr);gap:22px;align-items:start}
+.preview{border-radius:22px;border:1px solid #547272;overflow:hidden;position:relative;box-shadow:0 20px 46px #01161c50;background:#10262c}
+.stagehead{padding:13px 17px;gap:7px}.live{display:inline-block;width:7px;height:7px;border-radius:100%;background:var(--blue);box-shadow:0 0 0 4px #72eabb18;margin:0 3px}.stagehead b{font-size:15px;letter-spacing:.08em}.stagehead small{color:var(--muted);margin-left:6px}.stagehead .row{gap:7px}.hint{font-size:12px;color:#afc7c6}.stage{position:relative;overflow:hidden;line-height:0;background:#37465b;aspect-ratio:960/610;isolation:isolate;user-select:none;-webkit-user-select:none}.stage canvas{width:100%;height:100%;display:block;pointer-events:none}.stage[data-mode=wipe]{touch-action:pan-y;cursor:ew-resize}.stage[data-mode=pin]{cursor:crosshair}.stage[data-mode=bell]{cursor:pointer}
+#wipe{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;margin:0;z-index:4;-webkit-appearance:none;appearance:none;background:transparent;border:0}#wipe::-webkit-slider-thumb{width:1px;height:100%;appearance:none}#wipe::-moz-range-thumb{width:1px;height:1px;border:0}.stage:focus-within{outline:2px solid var(--gold);outline-offset:-3px}.rule{position:absolute;width:2px;top:0;bottom:0;background:#fff4cf;pointer-events:none;box-shadow:0 0 8px #31271b99}.knob{position:absolute;top:57%;left:1px;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;background:var(--paper);color:#372e29;box-shadow:0 2px 12px #17172977;display:grid;place-items:center}.knob svg{width:27px;height:27px}.label{position:absolute;top:14px;line-height:1.2;left:14px;background:#0a2229db;padding:7px 11px;border-radius:8px;font-size:13px;color:#fff4d9;border:1px solid #ffffff33;pointer-events:none}.right{left:auto;right:14px;background:#5d372bcc}
+.bubble{position:absolute;bottom:5%;left:4%;max-width:92%;background:#0b2029ee;border-radius:14px;border:1px solid #fae1a599;padding:12px 17px;color:var(--paper);font-size:clamp(14px,1.5vw,19px);line-height:1.52;box-shadow:0 8px 22px #0002;pointer-events:none}.bubble b{font-size:13px;color:var(--gold);letter-spacing:.09em;margin-right:8px}.under{padding:13px 18px;min-height:50px;color:#c6d8d0;font-size:14px;display:flex;gap:10px;align-items:center}.under svg{color:var(--gold)}#caption{flex:1}.toolline{display:flex;align-items:center;justify-content:space-between;padding:13px 4px;gap:8px}.toolline a{font-size:13px;color:var(--muted);text-decoration:none}.link{color:var(--blue);font-size:14px;padding:6px 1px}.link:hover{color:var(--gold)}
+.card,.entry{background:linear-gradient(145deg,#1a363b,#142d32);border-radius:22px;border:1px solid #3a595f;padding:25px}.card{box-shadow:0 13px 40px #06161d30}.eyebrow{color:#80d8c7;letter-spacing:.035em;font-size:13px}.num{font:italic 24px/1 Georgia;color:var(--gold);letter-spacing:0}.tag{display:inline-block;padding:3px 9px;border:1px solid #527071;border-radius:7px;font-size:12px;color:#bed2ce}
+h2{font-size:clamp(23px,2vw,30px);line-height:1.38;letter-spacing:-.018em;font-weight:680;margin:17px 0 8px;text-wrap:balance}.sub{font-size:15px;line-height:1.65}.fav{height:39px;width:39px;display:grid;place-items:center;color:#cbdbcd;border:1px solid #52696a;border-radius:50%;flex-shrink:0}.fav[aria-pressed=true]{color:var(--gold);background:#615332}.fav[aria-pressed=true] svg{fill:var(--gold)}
+#actions{margin:18px 0 0}.btn{min-height:43px;line-height:1.45;font-size:15px}.wide{width:100%}.primary,.btn.primary:not(:disabled):hover{background:var(--gold);color:#312b20;border-color:#fdd38e}.primary:not(:disabled):hover{filter:brightness(1.06)}.secondary{background:#26625d;color:#edffed;border-color:#569088}.btn .icon{width:17px}.pill{border-radius:22px;font-size:14px;padding:7px 12px}.group{margin:10px 0}.group .btn{flex-grow:1}.field{display:flex;gap:8px;align-items:center;margin-top:12px}.entryfield{border:1px solid #496669;border-radius:11px;padding:10px 12px;background:#0d262c;color:#fff4d8;resize:vertical;width:100%;min-width:0;font-size:16px;line-height:1.52}.entryfield::placeholder{color:#96aeab}.range{background:#0e292f;border:1px solid #395b60;border-radius:13px;padding:12px 14px 7px}.range output{font-weight:680;color:var(--gold);font-variant-numeric:tabular-nums}.range input{width:100%;margin:5px 0 0;height:29px;accent-color:var(--gold);cursor:pointer}.info{font-size:14px;color:#d8e6dd;background:#103039;border:1px solid #395b5e;border-radius:12px;margin-top:10px;padding:12px 14px;line-height:1.63}.info strong{color:var(--gold)}.tip{font-size:13px;line-height:1.6;color:var(--muted);margin-top:10px}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0;color:var(--muted);font-size:13px}.flow em{padding:4px 9px;border-radius:8px;background:#25484a;font-style:normal;color:#d4e1d3}.flow em:last-child{color:var(--gold)}.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.test{padding:10px;border:1px solid #486161;background:#122b33;border-radius:10px;font-size:13px;color:#d6e3db;display:flex;align-items:center;justify-content:space-between;gap:10px}.test.ok b{color:var(--blue)}.test.no b{color:#ffa68b}.test+.test{margin-top:5px}
+.feedback{margin-top:19px;border-top:1px solid #385b5f;padding-top:16px}.feedback h3{color:var(--gold);font-size:17px;margin-bottom:6px}.feedback p{font-size:14px;line-height:1.68;color:#d5e3dd}.feedback .result{margin:9px 0;color:#a1e6d3;overflow-wrap:anywhere}.compare{display:grid;grid-template-columns:42px 1fr;gap:8px;font-size:14px;padding:7px 0;line-height:1.56}.compare b{color:#f2b694;font-size:13px}.compare.after b{color:var(--blue)}.compare.after{color:#dff2e9}.compare span{overflow-wrap:anywhere}
+.locked{border-radius:12px;background:#0d282e;padding:12px 14px;margin-top:17px}.locked p{font-size:14px;color:#bfd4d0}.locked small{color:#e9b88e}
+details summary{cursor:pointer;font-size:14px;color:var(--blue);padding:8px 0}details summary::marker{color:var(--gold)}.prompt{color:#dfebdf;margin-top:4px;font-size:14px;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;background:#0b2328;padding:12px;border-radius:11px}.sources{display:flex;gap:18px;font-size:13px;padding:9px 0;flex-wrap:wrap}
+.controls{display:flex;gap:8px;margin-top:18px}.controls .next{flex:1;min-height:47px;font-size:16px}.controls .prev{padding-inline:13px}.skip{font-size:14px;color:#c3d4cb;min-width:55px}.foot{padding:19px 0 26px;margin-top:22px;border-top:1px solid var(--line);font-size:13px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9db6b4}.foot a{text-decoration:none}.chapgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0 20px}.tile{text-align:left;border:1px solid #426165;border-radius:13px;background:#143037;padding:12px;display:flex;gap:8px;align-items:flex-start;flex-direction:column;font-size:13px;position:relative;min-width:0}.tile:hover{background:#254b51}.tile.current{border-color:var(--gold);background:#433f31}.tile strong{font-size:15px}.tile em{font:italic 20px Georgia;letter-spacing:.025em;color:#a5cac5}.tile.has em{color:var(--blue)}.tile .small{font-size:12px;color:#b6cdca;overflow-wrap:anywhere}.tick{position:absolute;right:9px;top:9px;color:var(--blue)}
+dialog{background:#10292f;border:1px solid #426165;border-radius:24px;color:var(--paper);width:min(790px,94%);max-height:90dvh;padding:0;box-shadow:0 22px 80px #021119aa}dialog::backdrop{background:#031319ba;backdrop-filter:blur(6px)}body:has(dialog[open]){overflow:hidden}.modalhead{position:sticky;z-index:5;top:0;background:#132f35;border-bottom:1px solid var(--line);padding:14px 22px}.modalhead h2{margin:0;font-size:21px}.content{padding:22px}.chapterlabel{font-size:14px;margin:20px 0 8px;color:#a0daca}.story{color:#ecdfc5;margin-top:16px;padding:14px;background:#203b3b;border-radius:14px}.story summary{font-size:16px;font-weight:630}.story p{margin:8px 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.story .prompt{margin-bottom:11px}.toast{position:fixed;z-index:15;bottom:24px;left:50%;transform:translateX(-50%);border-radius:13px;padding:12px 16px;background:var(--paper);color:#17383b;font-size:14px;font-weight:630;max-width:90vw;width:max-content;box-shadow:0 8px 16px #041a2488}.notice{color:var(--gold);font-size:13px;margin:12px 0}.catalogbtn{display:flex;align-items:center;gap:9px}.smalltitle{font-size:14px;letter-spacing:.12em;color:var(--gold);font-weight:670}#miniMap{margin-top:12px;padding:17px 0 0;border-top:1px solid var(--line)}#miniMap .chapgrid{margin-bottom:2px}.tiny{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;font-size:14px;background:#173338;border:1px solid #34545a;border-radius:12px}.tiny>span{color:var(--muted);font:italic 15px Georgia}.tiny.active{color:var(--gold);border-color:#cbab73;background:#3e3b30}.tiny.ok>span{color:var(--blue)}
+.quickmobile{border:1px solid #7a7964;border-radius:8px;color:var(--gold);background:#394340;padding:4px 8px;font-size:12px;white-space:nowrap}@media(max-width:560px){.bar{display:none!important}}@media(min-width:901px){.visual{position:sticky;top:18px}.mobile{display:none}}
+@media(max-width:1100px){.layout{gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(345px,1fr)}.card{padding:19px}.tiny{gap:5px;font-size:13px}.bar span{width:13px}}
+@media(max-width:900px){.visual{display:contents}.layout{display:flex;flex-direction:column;gap:0}.preview,.card{width:100%}.preview{order:1}.card{order:2;border-top:0;border-radius:0 0 19px 19px;box-shadow:none}.toolline{order:3;width:100%;padding:10px 2px}#miniMap{display:none}.preview{border-radius:19px 19px 0 0;border-color:#3a595f;box-shadow:none}.wrap{max-width:690px}.navtop{margin:14px 0}.desktop{display:none}.stagehead{padding:10px 15px}.card h2{margin-top:9px}.under{border-bottom:1px solid #3a595f}.bar{gap:3px}.bar span{width:10px}header .wrap{min-height:61px}.btn{font-size:15px}.progress{gap:6px}.name{gap:7px}.headbtn{padding:7px 12px}}
+@media(max-width:600px){.wrap{width:94%}.brand small{font-size:8px;letter-spacing:1.35px}.brand{gap:7px}.stamp{width:32px;height:32px}h1{font-size:16px}.name{gap:6px}.headbtn{padding:6px 10px;font-size:13px;min-height:37px}.name .icon{width:16px}.navtop{margin:11px 0}.chapter{font-size:11px;letter-spacing:.04em}.chapter em{font-size:14px;margin-right:5px}.progress{font-size:12px}.bar{gap:3px}.bar span{width:6px;height:5px}.stagehead{padding:9px 12px}.stagehead b{font-size:14px}.stagehead small,.hint{font-size:11px}.under{min-height:0;font-size:13px;line-height:1.5;padding:10px 12px}.card{padding:15px}.card h2{font-size:22px;margin:7px 0}.sub{font-size:14px}.feedback{margin-top:15px;padding-top:12px}.eyebrow{font-size:12px}.num{font-size:22px}.btn{font-size:14px;padding:8px 12px}.label{font-size:11px;top:9px;left:9px;padding:5px 8px}.right{left:auto;right:9px}.knob{width:36px;height:36px}.knob svg{width:23px}.bubble{font-size:14px;padding:9px 12px;bottom:5%}.bubble b{font-size:12px}.fav{height:35px;width:35px}#actions{margin-top:13px}.controls{margin-top:14px}.locked{margin-top:12px}.chapgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tile{padding:10px 8px;gap:6px}.tile strong{font-size:14px}.content{padding:14px}.modalhead{padding:11px 14px}.modalhead h2{font-size:19px}.foot{margin-top:8px;font-size:12px}.headbtn .labeltext{display:none}.buttons{gap:7px}.toolline a{font-size:12px}.pair .btn{padding:7px}.line{gap:8px}}
+@media(max-width:380px){.bar span{width:4px}.headbtn{padding:5px 8px}.wrap{width:95%}.card{padding:13px}.brand small{display:none}.headbtn .icon{display:none}.stagehead small{display:none}.tag{padding:2px 6px}.btn{padding-inline:9px}.pill{padding:6px 10px}.name{gap:5px}.content{padding:12px}.chapter{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><header><div class="wrap">
+<a class="brand" href="https://guyu3504-ship-it.github.io/atlas-library/library/poteto/" aria-label="返回大神AI图鉴"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><rect transform="rotate(-8 24 24)" x="5" y="5" width="38" height="38" rx="5" fill="#ffc67c"/><g transform="rotate(-8 24 24)" stroke="#153136" stroke-width="2" stroke-linejoin="round" fill="none"><path d="M10 19L24 10 38 19V34H10Z" fill="#f7d498"/><path d="M10 19L24 28 38 19M10 34L20 25M38 34L28 25"/><circle cx="24" cy="26" r="4" fill="#de6846"/></g></svg><div><h1>大神 AI 图鉴</h1><small>THE MAKER'S ARCADE</small></div></a>
+<div class="name"><button class="headbtn" id="map">选关</button><button class="headbtn" id="pack">我的口令</button></div></div></header>
+<main class="wrap">
+<div class="line navtop"><div class="chapter" id="chapter"></div><div class="progress"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
+<div class="layout">
+<div class="visual">
+<div class="preview">
+<div class="stagehead"><div class="row"><i class="live"></i><b>晚风邮局</b><small>海边小店 · 互动小样</small></div><span class="hint" id="hud"></span></div>
+<div class="stage" id="stage"><canvas width="960" height="610" id="view" role="img" aria-label="海边邮局的小猫、信、码头上的灯塔和一只铜铃"></canvas>
+<div id="split"><span class="label" id="labA">原版 · 平光</span><span class="right label" id="labB">调整后 · 夕照</span><div class="rule" id="rule"><span class="knob"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M9 9l-5 5 5 5m10-10 5 5-5 5M14 6v16"/></svg></span></div><input type="range" id="wipe" min="0" max="100" value="42" aria-label="拖动比较平光和夕照"></div>
+<div class="bubble" id="bubble" hidden></div></div>
+<div class="under"><span id="pointer"></span><div id="caption"></div></div>
+</div>
+<div class="toolline"><button id="again" class="link">再试本关</button><a href="https://guyu3504-ship-it.github.io/atlas-library/library/poteto/#demo">用自己的录屏批注 ↗</a></div>
+<div id="miniMap"><div class="line"><span class="smalltitle" id="round"></span><button class="link" id="quick">只体验 5 个重点 →</button></div><div id="chips" class="chapgrid"></div></div></div>
+<section class="card" id="card">
+<div class="line"><div class="row"><span class="num" id="seq"></span><span class="eyebrow" id="author"></span><span class="tag" id="kind"></span></div><button id="fav" class="fav" aria-label="收藏这一关" title="收藏这一关" aria-pressed="false"></button></div>
+<h2 id="title"></h2><p class="sub" id="task"></p>
+<div id="actions"></div><div id="status" role="status"></div>
+<div id="feedback" class="feedback" hidden></div>
+<div class="locked" id="before"><small>你原来可能会说</small><p id="raw"></p></div>
+<div class="controls"><button class="btn prev" id="prev" aria-label="上一关">←</button><button class="btn primary next" id="next">下一关 →</button><button class="skip" id="skip">先跳过</button></div>
+</section>
+</div>
+<footer class="foot"><span>独立教学小样 · 在本页模拟方法，未调用 AI 或安装插件。<br>进度只存本浏览器，分享网址不会带上笔记。</span><div class="buttons"><button class="link" id="mode">快速路线</button><button class="link" id="help">玩法与出处</button><button class="link" id="share">分享体验</button></div></footer>
+</main>
+<dialog id="modal" aria-labelledby="modaltitle"><div class="line modalhead"><h2 id="modaltitle"></h2><button id="close" class="fav" aria-label="关闭窗口">✕</button></div><div class="content" id="content"></div></dialog><div id="toast" hidden class="toast" role="status"></div>
+<noscript>在浏览器中开启 JavaScript 后即可试玩。</noscript><script>
+const lessons=[{"id":"teach-me","title":"光一变，傍晚就来了","task":"拖动画面中间的分界线，看看耳朵和海面。再挑你想留下的光。","before":"“把它做得更高级。”","lesson":"把感觉指给 AI 看","why":"注意耳朵边缘那道亮线，叫轮廓光。再看海面，夕阳照亮了细小的波纹。参考图里圈出这两处，沟通就具体了。","prompt":"给我同机位的前后对照。标出主光方向、轮廓光和冷暖变化，用我看得见的差异解释术语。不要改角色身份和构图。","name":"术语对照","by":"Thariq","ref":"https://thariqs.github.io/html-effectiveness/unknowns/02-color-grading-explainer.html","type":"方法","short":"看光线"},{"id":"reframe","title":"它哪里不太对？","task":"选一句你看画面时会说的话，看看程序和美术分别该查什么。","before":"“猫看着怪怪的，再做精致一点。”","lesson":"一句感受，拆成能检查的原因","why":"圈出的只是候选原因。先做一次能分清问题的小实验，再决定改哪一层。","prompt":"当我的术语翻译。先复述我的感受，列两个可能原因和相关中英术语，指出一眼能区分它们的画面特征。证据不足先要材料。","name":"/reframe","by":"Poteto","ref":"https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md","type":"技能","short":"说感受"},{"id":"eli5","title":"让猫的爪子落到桌面","task":"爪子的位置其实没变。拖动滑杆，观察脚下那一小块暗部。","before":"“整个画面加点阴影。”","lesson":"一个术语，一次小实验","why":"物体贴着桌面时，缝隙里很难照进光。脚底的小片暗部叫接触阴影。若真的悬空，还得先修模型位置。","prompt":"像给新手讲课一样，只用一张图和一个滑杆解释接触阴影 Contact Shadow。固定镜头和物体位置，演示有和没有的区别，再告诉我它解决不了什么。","name":"/eli5","by":"Thariq","ref":"https://github.com/anthropics/claude-plugins-community/blob/main/eli5/skills/eli5/SKILL.md","type":"技能","short":"学术语"},{"id":"interview","title":"你希望玩家因为什么留下？","task":"做一次只有两问的制作人访谈。答案会改变你后面的任务。","before":"“做一个有故事的海边小店。”","lesson":"问到第一次真正的选择","why":"一个目标配一个限制，就能写出能试玩的场景。其他想法先放到以后。","prompt":"每次只问我一个会改变原型的问题。问清玩家此刻最想做什么、要放弃什么。把已确定的目标压成一句可试玩的描述。","name":"逐题访谈","by":"Thariq","ref":"https://thariqs.github.io/html-effectiveness/unknowns/06-interview.html","type":"方法","short":"定目标"},{"id":"sharpen","title":"“不够生动”，先改哪一处？","task":"挑一处让店员看起来有心事的细节。其他两处保持原状。","before":"“改眼神、加动画、换灯，再写点台词。”","lesson":"给这次修改划边界","why":"一次只改一件事，下版好不好才知道原因。再问自己，没看过剧本的人能读懂这个动作吗？","prompt":"把要求收窄成一次对照。保留当前版本 A，B 只改选中的细节，固定其余表现。写出能推翻预测的结果和回退方式。","name":"/sharpen","by":"Poteto","ref":"https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md","type":"技能","short":"收要求"},{"id":"arena","title":"同一封信，试三种演法","task":"点不同版本，看看店员怎样回应。至少看两版，再挑一个想继续玩的。","before":"“写一版最好的对白。”","lesson":"先比较，后定方向","why":"在相同条件下并列试做，试完你才知道喜欢的是直接说明、暗示，还是留白。这一步选方向，下一轮再细调。","prompt":"用同一名角色、同一处境和同一目标各做三个低成本候选。明确每版想让玩家产生的感受，让我试过再选。记录取舍理由。","name":"/arena","by":"Poteto","ref":"https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md","type":"技能","short":"比演法"},{"id":"html-plan","title":"把流程图点一遍","task":"请你当一次送信人。先选动作，再走到一个结局。回头试另一条路也可以。","before":"“进店，和猫互动，送出信件。”","lesson":"未写程序，先发现分岔","why":"点得动的计划会逼你处理容易漏掉的状态。比如玩家拒绝交信时，信还在不在包里？","prompt":"先用假数据做可点击的单页流程，显示每次操作前后物品和状态的变化。主路径、取消和重试都要走得通，标出尚未决定的规则。","name":"/html-plan","by":"Thariq","ref":"https://github.com/anthropics/claude-plugins-community/blob/main/html-plan/skills/html-plan/SKILL.md","type":"技能","short":"点流程"},{"id":"playground","title":"等多久才像它听见了？","task":"按“敲铃”看猫抬头。调完延迟再敲一次，找你最喜欢的反应速度。","before":"“反应有点迟钝，再快一点。”","lesson":"让手指替你选参数","why":"延迟是敲铃到开始抬头的间隔，和抬头动作本身的时长不同。这个值来自你刚才的选择。","prompt":"给我可实时调整的反应延迟滑杆和重复触发按钮。固定动画时长、机位、帧序和声音。保留默认值，选好以后把数值写进任务单。","name":"/playground","by":"Thariq","ref":"https://github.com/anthropics/claude-plugins-official/blob/main/plugins/playground/skills/playground/SKILL.md","type":"技能","short":"调反应"},{"id":"toolbar","title":"停在刚才那一瞬间","task":"画面在循环。点猫、信或其他位置暂停，留下一句想改或想保留的感受。","before":"“刚才有一帧怪怪的。”","lesson":"把这一秒交给开发","why":"版本、时刻、位置和玩家原话放在一起，下一次对话才能找到同一处。录屏看不到的输入或动机还要查记录。","prompt":"按标记回看前后半秒，区分画面证据、我的感受和你的推测。先列一个排查动作，保留我喜欢的部分。时间是演示时间，坐标从左上角算。","name":"暂停批注","by":"Thariq","ref":"https://thariqs.github.io/html-effectiveness/unknowns/04-toolbar-mock.html","type":"方法","short":"停一帧"},{"id":"blind","title":"哪一版更像活的店员？","task":"先后播放 A 和 B。每版只改一件事，选完再揭晓。","before":"“新版更复杂，肯定更好。”","lesson":"先凭体验选，再看改了什么","why":"让真人先选，再公布参数。觉得没差别也有价值，暂时可以省下这项制作。","prompt":"隐藏方案名并打乱顺序，用同一存档逐个播放两版。只改一个变量。先记录玩家选择和原话，再揭晓差异，接受“没有差别”。","name":"真人盲测","by":"Nenly","ref":"https://aigamehot.com/items/zlwry15lcmo98074fmmrly7xq","type":"方法","short":"盲选版"},{"id":"interrogate","title":"它怎么会知道信的内容？","task":"猫突然说出信里的秘密。先判断有无破绽，再点开“查记录”，看看谁有证据。","before":"“剧情不合理，重新写。”","lesson":"把怀疑交给证据","why":"规则和表现是两种不同问题。如果角色没有信息来源就修规则。如果有来源而玩家看不出来，就补线索。","prompt":"请从玩家、编剧、程序三方独立检查这一幕。分开列出系统事实、角色所知、玩家可见信息。找出最小反例，拿记录核验，再判断修规则还是修表现。","name":"/interrogate","by":"Poteto","ref":"https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md","type":"技能","short":"查动机"},{"id":"blindspots","title":"只有一封信，能寄两次吗？","task":"先走正常流程，再试一次急着连按。看桌上到底打出了几张回执。","before":"“我点了一次，测试通过。”","lesson":"试一次开发者没想到的操作","why":"顺利寄出只能证明主路径。连按比重复走十次主路径更容易暴露重复结算。","prompt":"找出这条流程里最容易遗漏的边界情况，先给最短的复现操作、预期与实际计数。不要直接修。","name":"查盲点","by":"Thariq","ref":"https://thariqs.github.io/html-effectiveness/unknowns/01-blindspot-pass.html","type":"方法","short":"找漏洞"},{"id":"correct","title":"让同一个错误再也过不去","task":"选一种修法，再跑同一组输入。观察快速连按和延迟重试是否都只出一张回执。","before":"“下次注意别重复扣信。”","lesson":"把提醒写成能反复跑的检查","why":"短时间锁按钮只挡得住手快。用同一封信的唯一编号判重，重复请求返回原回执，才能挡住延迟重试。","prompt":"先用失败用例重现重复结算。在状态写入处按信件编号保证只结算一次，快速连按、延迟重试和两封不同信都要复测。留下可重复执行的检查。","name":"/correct","by":"Poteto","ref":"https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md","type":"技能","short":"防复发"},{"id":"branches","title":"三个对话，怎么分工？","task":"主线正在改交信规则。把另一条任务分出去，看看会不会和主线同时改同一个文件。","before":"“多开几个窗口，把整款游戏都优化了。”","lesson":"看得见每个任务交什么","why":"同一个决定由一条主线负责。可以独立交付的画面、声音、检查脚本再拆出去。看板是为了发现冲突和验收结果。","prompt":"请列出主线和可独立交付的任务。每项写明输入、允许改动的文件、可看到的结果和验收方法。提前检查文件冲突，由主线分批合并。","name":"主线分工","by":"Thariq","ref":"https://x.com/trq212/status/2132210603976782300","type":"方法","short":"分任务"},{"id":"bible","title":"明天换个对话，还能接上吗？","task":"模拟换一个新对话。先看只说“继续”的效果，再带着这局的记录恢复现场。","before":"“继续昨天那版，你记得吧。”","lesson":"把亲手选过的版本带走","why":"手册只写确认过的方向。交接另记本次参数、未验证的项目和下一步。这里恢复的是这次网页里的选择。","prompt":"开工先读交接与已确认的项目约定，核对工程版本。复述要保留的决定和本轮唯一目标。收工时区分实际验证与待验证，记下回退点和下次第一步。","name":"Game Bible","by":"Thariq","ref":"https://x.com/alexmichael/status/2132289701050532012","type":"方法","short":"做交接"}];
+
+'use strict';
+const $=k=>document.getElementById(k),$$=q=>Array.from(document.querySelectorAll(q)),num=i=>('0'+i).slice(-2),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const url='https://guyu3504-ship-it.github.io/atlas-library/library/poteto/play/',atlas='https://guyu3504-ship-it.github.io/atlas-library/library/poteto/';
+const ic={map:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',star:'M12 3L15 9 22 10 17 15 18 22 12 19 6 22 7 15 2 10 9 9Z',pack:'M3 7h18v14H3zM8 7V4h8v3M3 11Q12 15 21 11M12 11v4',hand:'M5 11l-1-1q-3-1-2 2l6 8q2 2 6 2 6 0 6-7v-4q-1-3-3-1V8q-1-2-3 0V7q-2-2-3 0V3q-2-3-3 0v11Z',back:'M3 11a9 9 0 1 1 3 8M3 4v7h7',copy:'M8 8h12v13H8zM4 16H3V3h12v2',sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 4q7 8 0 16'};
+function icon(k){return '<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+ic[k]+'"/></svg>'}
+$('fav').innerHTML=icon('star');$('pointer').innerHTML=icon('hand');$('map').innerHTML=icon('map')+'选关';$('pack').innerHTML=icon('pack')+'我的口令';$('again').innerHTML=icon('back')+'再试本关';
+let toastTimer=0;
+function toast(s){clearTimeout(toastTimer);let el=$('modal').open?$('notice'):$('toast');if(!el)el=$('toast');el.hidden=false;el.textContent=s;toastTimer=setTimeout(()=>{el.hidden=true},2300)}
+const allIds=Array.from({length:15},(_,i)=>i+1),fast=[1,2,8,9,15],chaps=['说清你要的感觉','把设想做成体验','验证与交接'],key='windpost.lessons.v1';
+function blank(){return {version:1,last:1,quick:false,answers:{},favorites:[],settings:{},mix:Math.random()<.5?1:0}}
+let mem=blank(),durable=true;
+try{let val=JSON.parse(localStorage.getItem(key)||'null');if(val&&val.version===1&&val.answers&&val.settings&&val.favorites instanceof Array&&allIds.includes(val.last))mem=val}catch{durable=false}
+function persist(){try{localStorage.setItem(key,JSON.stringify(mem))}catch{if(durable)toast('本次无法保存进度，离开前请复制口令');durable=false}}
+let i=1,tmp={},timers=[],audioCtx,epoch=performance.now(),lastFrame=-1,fxStart=0,fxDelay=0,fxType=0,fxLength=0,framePaused=null,curFrame=0;
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function ping(){
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();let now=audioCtx.currentTime;for(let [hz,v] of [[880,.065],[1320,.035],[2220,.017]]){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=hz;g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(.0001,now+.55);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.6)}}catch{}
+}
+function speak(s,who='阿橘'){let a=$('bubble');a.hidden=!s;a.innerHTML='<b>'+esc(who)+'</b>'+esc(s)}
+function caption(t){$('caption').textContent=t}
+function note(t){$('status').innerHTML=t?'<div class="info">'+t+'</div>':''}
+function show(title,s){$('modaltitle').textContent=title;$('content').innerHTML='<div id="notice" class="notice" hidden></div>'+s;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+async function copy(t){
+ try{await navigator.clipboard.writeText(t);toast('已复制，可以带到开发对话');return}catch{}
+ let field=document.createElement('textarea');field.className='entryfield';field.readOnly=true;field.value=t;field.rows=6;let parent=$('modal').open?$('content'):$('feedback');parent.prepend(field);field.select();field.setSelectionRange(0,t.length);
+ try{if(document.execCommand('copy')){field.remove();toast('已复制');return}}catch{}
+ field.scrollIntoView({block:'center'});toast('长按选中的文字即可复制')
+}
+function setPressed(el,v){el.setAttribute('aria-pressed',String(!!v))}
+function btn(id,txt,cls='',extra=''){return '<button type="button" class="btn '+cls+'" id="'+id+'" '+extra+'>'+txt+'</button>'}
+function options(arr,k='pick',cls=''){return '<div class="buttons group '+cls+'">'+arr.map((s,n)=>'<button class="btn" data-opt="'+k+'" data-n="'+n+'" aria-pressed="false">'+s+'</button>').join('')+'</div>'}
+function on(k,f){$$('[data-opt="'+k+'"]').forEach(b=>b.onclick=()=>{choose(k,+b.dataset.n);f(+b.dataset.n,b)})}
+function choose(k,n){$$('[data-opt="'+k+'"]').forEach(b=>setPressed(b,+b.dataset.n===n))}
+function range(label,min,max,step,val,unit){return '<div class="range"><label class="line" for="control"><span>'+label+'</span><output id="out">'+val+unit+'</output></label><input id="control" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>'}
+const tip=t=>'<p class="tip">'+t+'</p>',flow=arr=>'<div class="flow">'+arr.map(t=>'<em>'+esc(t)+'</em>').join(' → ')+'</div>';
+function row(name,value,success){return '<div class="test '+(success?'ok':'no')+'"><span>'+esc(name)+'</span><b>'+esc(value)+'</b></div>'}
+const getLesson=j=>lessons[j-1],route=()=>mem.quick?fast:allIds;
+
+
+const W=960,H=610,cv=$('view'),cx=cv.getContext('2d'),scale=1.4,PI=Math.PI,TAU=PI*2;
+cv.width=W*scale;cv.height=H*scale;cx.scale(scale,scale);
+let c=cx;
+function canvasLayer(fn){let off=document.createElement('canvas');off.width=cv.width;off.height=cv.height;let o=c;c=off.getContext('2d');c.scale(scale,scale);fn();c=o;return off}
+function shape(d,f,s,t=2){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(s){c.lineJoin=c.lineCap='round';c.lineWidth=t;c.strokeStyle=s;c.stroke(p)}}
+function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function el(x,y,a,b,f,r=0){c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()}
+function grad(x,y,X,Y,...colors){let g=c.createLinearGradient(x,y,X,Y);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g}
+function halo(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g)}
+function use(x,y,z,rot,fn){c.save();c.translate(x,y);c.rotate(rot);c.scale(z,z);fn();c.restore()}
+function rng(n){let s=n;return ()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function word(s,x,y,col,size=20,align='center'){c.font='bold '+size+'px system-ui,sans-serif';c.textAlign=align;c.fillStyle=col;c.fillText(s,x,y)}
+function sprig(x,y,a,len,f){use(x,y,1,a,()=>{shape('M0 0Q22 -60 0 -'+len,null,f,4);for(let i=0;i<5;i++){let v=i*len/6;el(17,-v-14,21,7,f,-.62);el(-4,-v-23,17,7,f,.8)}})}
+function harbor(gold){
+ const rnd=rng(268);
+ rect(0,0,W,H,gold?grad(0,0,0,350,'#576da4','#e08b87','#ffc46c','#ffedab') :grad(0,0,0,350,'#7891a4','#a5bac6','#ccdae0','#dde3de'));
+ let haze=gold?'#ffe2ab':'#f2efdf';
+ if(gold){halo(255,214,329,'#ffbf68dd');halo(245,220,182,'#ffe292b3')}
+ for(let j=0;j<17;j++){
+  let x=rnd()*1000,y=55+rnd()*205;
+  use(x,y,.38+rnd()*.83,0,()=>{c.globalAlpha=.14+rnd()*.22;shape('M-105 0Q-80 -12 -50 -8Q-23 -29 -7 -19Q19 -42 53 -12L119 -5Q26 6 -105 0',haze);rect(-57,6,109,1.4,haze)})
+ }
+ el(253,216,68,68,gold?'#fff9cb':'#f3f0e9');
+ for(let j=0;j<3;j++){
+ let d='M0 333',h=gold?['#b27987','#896881','#625776'][j]:['#91a0af','#8194a4','#6c8297'][j];
+ for(let i=0;i<40;i++)d+='L'+i*26+' '+(245+j*23+Math.sin(i*.66+j)*18-42*Math.cos(i*.17+1.6)**4+rnd()*15);shape(d+'V360H0Z',h)
+ }
+ rect(0,304,W,178,gold?grad(0,304,0,457,'#f4b078','#ba7d78','#4e5f79','#293f58'):grad(0,304,0,457,'#abc6cd','#789cae','#405a74'));
+ for(let j=0;j<430;j++){let x=rnd()*960,y=305+rnd()*154;rect(x,y,rnd()*42+3,.35+rnd()*2,gold?(rnd()>.5?'#ffe5a645':'#502b552a'):'#c3d5db47')}
+ for(let j=0;j<139;j++){let y=306+rnd()*140;el(254+(rnd()-.5)*(y-207),y,2+15*rnd(),.3+1.4*rnd(),gold?'#fff1adce':'#dae2dea3')}
+ shape('M0 257L42 284 63 272 96 292 142 298 162 313 199 326 0 343Z',gold?'#745470':'#5c7585');
+ shape('M690 314L771 288 805 270 853 257 926 219 960 263V345Z',gold?'#554566':'#536e85');
+ use(803,284,1,0,()=>{
+ shape('M-20 2L-11 -92H12L21 2Z',gold?'#ffe6ad':'#d1e5e7');
+ shape('M-16 -37L-14 -61H16L18 -37Z',gold?'#cb5142':'#97757a');shape('M0 -94H12L21 2H3Z','#4639577e');
+ rect(-17,-99,34,8,'#30304a');rect(-12,-116,24,17,'#40304a');rect(-8,-114,15,12,'#ffe07e');shape('M-19 -116L0 -131 19 -116Z','#683441');rect(-1,-140,2,12,'#273148');
+ for(let j=0;j<3;j++)rect(-7,-82+j*28,4,9,'#383b55');
+ for(let i=0;i<4;i++){let x=24+27*i,y=-19-i*7;rect(x,y,28,30,gold?'#b9756b':'#80909d');shape('M'+(x-3)+' '+y+'l16 -12 18 12Z','#463046');rect(x+6,y+4,6,9,haze)}
+ if(gold){halo(-2,-108,41,'#ffca5ea9');shape('M-5 -111L-245 -60 -240 -102Z','#ffdf9b30')}
+ });
+ use(338,345,.84,0,()=>{shape('M-23 0L30 0 20 10H-13Z','#41324a');rect(0,-54,2,55,'#3b3344');shape('M-2 -52L-26 -5H-2Z',haze);shape('M4 -39V-4H25Z','#f0a579')});
+ for(let [x,y,z] of [[320,133,.78],[356,114,.52],[381,138,.36],[166,191,.6],[702,106,.58]]){
+ use(x,y,z,.09,()=>shape('M-14 -6Q-4 -6 0 0Q4 -9 13 -10',null,gold?'#714a56':'#546170',3.2))}
+ // Weathered wooden beams around the harbour
+ let wood=gold?'#34273b':'#304054',highlight=gold?'#a36147':'#606779';
+ rect(0,0,43,H,wood);rect(37,0,10,H,highlight);rect(49,0,6,H,'#453243');rect(906,0,54,H,wood);rect(906,0,6,H,highlight);
+ rect(0,418,W,45,wood);rect(0,411,W,10,highlight);rect(0,411,W,2,haze);rect(0,0,W,27,wood);rect(0,26,W,7,highlight);
+ shape('M36 192Q66 42 197 30H35ZM908 186Q863 33 734 29H919Z',wood);
+ shape('M18 21Q428 141 945 10',null,'#3f3141',3.2);
+ for(let x of [131,241,352,465,581,698,812]){let u=(x-18)/927,y=21+240*u-251*u*u;rect(x-3,y,6,15,'#443049');if(gold)halo(x,y+19,38,'#ffbe65ae');el(x,y+19,6.5,9.5,gold?'#fff2b3':'#dfd7ba')}
+ // Books and fern
+ for(let i=0;i<5;i++){let x=i*23,y=307+rnd()*45;rect(x,y,21,415-y,['#633c45','#ae6652','#31515c','#82504a','#553745'][i]);rect(x+1,y+6,19,3,'#edb96a99');rect(x+1,397,19,3,'#edb96a99')}
+ for(let i=0;i<7;i++)sprig(903,368,-1+i*.28,55+rnd()*126,i%2?'#1c444d':'#28374a');
+ shape('M857 355H946L935 429H870Z','#994d42');rect(847,354,108,12,'#d78554');
+ rect(0,446,W,169,gold?grad(0,446,0,610,'#97513c','#c87543','#8e4936','#482d33'):grad(0,446,0,610,'#786366','#92746b','#624f58'));
+ if(gold){shape('M146 445H381L100 610H0V527Z','#ffd17b70');shape('M486 446H527L320 610H277Z','#fdb5675a')}
+ for(let j=0;j<108;j++){let y=450+rnd()*155;el(rnd()*960,y,12+rnd()*50,.3+rnd()*.65,rnd()>.48?'#fff5c233':'#371d3630')}
+ for(let y of [465,512,587]){rect(0,y,W,3,'#301c2d7a');rect(0,y+3,W,1,'#ffe5ab80')}
+ // Ceramic mug
+ el(876,491,86,13,'#28243b73');shape('M884 416C961 382 953 478 887 460',null,'#242739',16);shape('M801 397H906L895 478Q859 506 813 479Z',grad(800,410,906,440,'#628d7d','#225261','#152b47'),'#2c3045',3);
+ el(853,397,53,13,'#ecd7a4');el(853,399,46,9,'#532f35');el(844,399,25,3,'#ae6247');shape('M847 420L851 432 863 437 851 441 847 454 843 441 831 437 843 432Z','#f7c374');
+ // Brass desk bell
+ el(130,513,105,18,'#2c203b9e');el(138,503,81,22,'#282737');rect(60,483,156,21,'#25263d');el(138,482,78,21,'#f3ae5e');el(138,479,74,18,'#693839');
+ rect(134,394,9,27,'#4b2931');el(138,395,15,7,'#ffc369');
+ shape('M70 476Q82 412 138 409Q195 412 205 476Q151 504 70 476Z',grad(89,429,201,474,'#ffed9a','#eea74e','#8a452b','#d38539'),'#623436',3);el(107,435,15,6,'#fff5bb',-.7);
+ // Stamped airmail envelopes
+ use(378,529,1,-.105,()=>{el(16,7,148,35,'#51304688');rect(-118,-33,254,72,'#e2c38e');rect(-130,-44,249,76,'#e7eee2');
+ for(let j=0;j<12;j++){let x=j*20-127;shape('M'+x+' -42l6 0 -6 7 -6 0Z M'+x+' 24l6 0 -6 7 -6 0Z',j%2?'#427288':'#b84637')}
+ shape('M-127 -35L-6 7 116 -35M-127 23L-66 -12M116 23L52 -12',null,'#b49e7a',2);el(-6,5,18,14,'#bf4434');el(-6,3,13,10,'#e67049');shape('M-14 3L-8 5 -5 -2 -2 4 3 3 -5 9Z','#ffe7a9')});
+ if(gold)halo(143,328,303,'#ffb84c38');
+ let g=c.createRadialGradient(477,294,235,477,317,590);g.addColorStop(0,'#08142a00');g.addColorStop(1,'#080b23a5');rect(0,0,W,H,g)
+}
+const warm=canvasLayer(()=>harbor(true)),flat=canvasLayer(()=>harbor(false));
+const paper=canvasLayer(()=>{let rnd=rng(1485);for(let i=0;i<28200;i++)rect(rnd()*960,rnd()*610,1+rnd()*1.7,1,rnd()>.45?'#fff9cd18':'#21133813')});
+
+
+const fur='#f5ae56',cream='#fff0cc',ink='#372739';
+function drawCat(t,m,look,shade,glow,eyes){
+ const dark=grad(-112,0,112,0,'#d77142','#ae5031','#813c34');
+ if(shade>0){
+  c.save();c.globalAlpha=shade;el(610,483,178,24,'#4021345c');el(607,483,137,18,'#211832ad');el(548,487,51,9,'#221831bb');el(675,487,51,9,'#221831bb');c.restore()
+ }
+ use(603,484,1,0,()=>{
+  let bend=Math.sin(t*1.6)*14;
+  shape('M48 -25C172 -8 202 1 172 53Q158 76 102 '+(59+bend),null,ink,50);shape('M48 -25C172 -8 202 1 172 53Q158 76 102 '+(59+bend),null,'#dd693a',43);shape('M121 -7l4 -34M159 0l17 -32M165 23l38 -2',null,'#80393a',10);shape('M139 61L99 '+(59+bend),null,cream,40);
+  shape('M-119 -8Q-120 -151 -55 -173H52Q122 -145 122 -8Z',dark,ink,5);shape('M-72 -6L-46 -120H40L78 -7Z',cream);
+  shape('M-91 -156Q0 -130 85 -161L94 -125Q0 -69 -96 -123Z','#286a6b',ink,4);
+  shape('M-84 -120L13 -72 85 -132Q56 -102 -79 -145Z','#458d79');
+  shape('M-65 -125L-18 -111 -42 -54 -59 -64 -80 -60Z','#245665',ink,3);shape('M-65 -85L-38 -75',null,'#e9bc67',5);
+  el(0,-103,17,18,ink);el(0,-105,15,15,'#ffcb61');el(-4,-110,5,4,'#fff1a3');el(0,-98,3,5,ink);
+  for(let i of [-1,1]){
+    use(i*69,-8,1,i*.04,()=>{shape('M-44 2Q-46 -36 -15 -47Q35 -54 42 -16Q53 21 8 17Q-30 20 -44 2Z',cream,ink,4);shape('M-16 13q-4 -12 3 -17M6 14q-3 -14 3 -17',null,'#ca835b',3)})
+  }
+ });
+ use(598+look*7,243+Math.sin(t*1.6)*2-9*m,1,.036*Math.sin(t*.9)-m*.105,()=>{
+  // two ears and the silhouette
+  let head='M-147 -22Q-174 -87 -163 -146Q-153 -166 -71 -98Q-37 -111 14 -104Q58 -104 82 -96Q143 -148 159 -138Q175 -129 155 -35Q184 -1 169 38L185 47 161 56 171 70 151 68Q125 118 28 124Q-83 136 -143 86L-169 89 -157 71 -180 68 -163 53Q-176 13 -147 -22Z';
+  shape(head,grad(-100,-88,110,96,'#ffd77a','#ed9649','#cb613c'),ink,6);
+  shape('M-145 -121Q-112 -100 -98 -80L-139 -43Q-151 -86 -145 -121M142 -117Q114 -96 103 -75L140 -49Q153 -96 142 -117','#a74f48');
+  shape('M-145 -107Q-122 -90 -114 -80L-137 -61ZM138 -100L118 -76 137 -61Z','#fb9580');
+  c.save();c.clip(new Path2D(head));
+  shape('M-180 44Q-153 48 -126 25Q-119 58 -73 58Q-13 48 -6 -18Q6 33 72 51Q117 54 139 35L170 55 151 104 70 137H-144Z',cream);
+  for(let i=-1;i<=1;i++)use(i*38,-103,1,-.18*i,()=>shape('M-14 -6H13Q12 27 0 41Q-12 30 -14 -6','#9e4436'));
+  for(let j of [-1,1]){c.save();c.scale(j,1);shape('M184 -23L123 -3 178 4ZM180 11L132 22 174 32Z','#a44c36');c.restore()}
+  if(glow){shape('M-160 -145Q-164 -88 -142 -22Q-168 33 -150 48L-119 90Q-155 76 -185 48V-156Z','#ffed95');shape('M-78 -94Q5 -123 85 -93Q2 -106 -78 -82','#ffe798')}
+  c.restore();
+  let blink=Math.pow(Math.max(0,Math.cos((t+.17)*1.46)),130);
+  for(let j of [-1,1]){
+    use(j*76+look*3,4,1,0,()=>{
+     c.save();c.scale(1,1-blink*.94);el(0,0,32,37,ink);el(-1,-1,26,31,'#fef3cd');el(look*6,-1,22,29,'#4b776c');el(look*6,6,20,20,'#b3b35d');el(look*9,-4,15.8,25,'#192631');
+     if(eyes||glow){el(look*8-8,-17,7.3,8,'#fffbee');el(look*8+7,9,3.3,4,'#ffecac')}
+     c.restore();shape('M-18 -43Q-3 -52 12 -46',null,'#87443b',4);
+     el(j*21,46,24,9,'#ee94706e',-.18*j)
+    });
+    c.save();c.scale(j,1);shape('M105 51L198 37M105 62L192 70M105 71L171 93',null,'#54303c',2.7);c.restore()
+  }
+  use(look*7,35,1,0,()=>{
+   shape('M-14 -3Q-13 -11 1 -9Q18 -10 15 -4Q4 10 0 9Q-9 6 -14 -3','#a94b49',ink,3);
+   shape('M1 9V15Q-12 33 -27 18M1 15Q16 31 27 16',null,ink,3.6);
+   if(m>.35)shape('M-11 24Q3 53 13 23L1 18Z','#c97869',ink,2)
+  });
+ });
+}
+function drawWorld(t,g,m=0,gaze=-.42,shadow=1,eyes=false){
+ c=cx; c.save();c.drawImage(g?warm:flat,0,0,W,H);
+ if(g)for(let i=0;i<30;i++){let a=2*PI*i/30;el(248+Math.sin(i*13+t*.7)*(12+i*1.62),313+i*3,6+Math.cos(a+t*1.4)*5,.93,'#fff6c5ab')}
+ for(let j=0;j<3;j++)use(852+j*12,387-(t*15+j*30)%56,1,Math.sin(t+j)*.38,()=>shape('M0 0Q-14 -8 -2 -21T-10 -51',null,'#ffe9c951',4));
+ if(g)for(let i=0;i<29;i++)el((67*i+t*6)%891+26,93+(137*i+t*7)%338,1+(i%3)*.4,1.7,'#fff7b788');
+ drawCat(t,m,gaze,shadow,g,eyes);
+ c.drawImage(paper,0,0,W,H);
+ if(g){halo(342,226,297,'#ffd6612e');halo(460,200,114,'#ffdf823a')}
+ else{rect(0,0,W,H,'#6b83924a')}
+ c.restore();
+}
+function haloSpot(x,y,r){c.save();c.strokeStyle='#fffff0';c.lineWidth=3;c.setLineDash([7,7]);c.beginPath();c.arc(x,y,r,0,TAU);c.stroke();c.restore()}
+function badge(x,y,s){c.save();c.font='bold 21px system-ui,sans-serif';let v=c.measureText(s).width+34;c.fillStyle='#0e282de6';c.beginPath();c.roundRect(x-v/2,y-25,v,40,13);c.fill();word(s,x,y+3,'#fff6d6',21);c.restore()}
+
+
+const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function startMotion(delay,kind=2,length=750){
+ fxStart=performance.now();fxDelay=delay;fxType=kind;fxLength=length;lastFrame=-1
+}
+function paint(now){
+ let sec=(now-epoch)/1000,t=still?1.34:sec+1.42,g=mem.settings.light!==0,shade=1,m=0,gaze=-.37,eyes=false;
+ let u=(now-fxStart-fxDelay)/(fxLength||1);
+ if(fxType&&u>=0&&u<1){
+ let a=Math.sin(Math.PI*u);m=a;
+ if(fxType===2){gaze=-1.04*a-.37;eyes=true}
+ if(fxType===3){gaze=-.37+.97*a;eyes=true}
+ }
+ if(i===2){g=true;shade=tmp.focus===0?.02:1;gaze=tmp.focus===2?1.13:-.42}
+ if(i===3)shade=tmp.shadow/100;
+ if(i===5&&tmp.variant===0)gaze=-1.5;
+ if(i===6&&tmp.candidate===2)gaze=1.2;
+ if(i===9){
+ let a=framePaused===null?sec%3.2:framePaused;
+ curFrame=a;if(framePaused===null&&$('seek'))$('seek').value=Math.round(1000*a);t=a+1.3;m=(1-Math.cos(a*TAU/3.2))*.5;gaze=-.4+1.7*Math.sin(a*TAU/3.2);eyes=true;
+ let str=(framePaused===null?'回放 ':'定格 ')+a.toFixed(2)+' s';if($('hud').textContent!==str)$('hud').textContent=str;
+ }
+ if(i===15){
+ let restore=tmp.restore;g=restore?mem.settings.light!==0:false;shade=restore?(mem.settings.shadow??83)/100:.05;gaze=restore?(mem.settings.variant===0?-1.5:-.37):1.3;eyes=restore
+ }
+ if(i===1){
+ let x=tmp.wipe/100*W;
+ drawWorld(t,true,m,gaze,1,true);
+ if(x>0){cx.save();cx.beginPath();cx.rect(0,0,x,H);cx.clip();drawWorld(t,false,m,gaze,.09,false);cx.restore()}
+ }else drawWorld(t,!!g,m,gaze,shade,eyes);
+ if(i===2){if(tmp.focus===0){haloSpot(528,474,56);badge(388,423,'接触阴影')}else if(tmp.focus===1){haloSpot(337,273,74);badge(237,151,'远近明度')}else if(tmp.focus===2){haloSpot(518,250,57);badge(367,175,'注视方向')}}
+ if(i===3){haloSpot(531,479,55);badge(725,551,'阴影 '+tmp.shadow+'%')}
+ if(i===8||i===10){
+ if(fxType&&u<1){if(u<0){haloSpot(136,457,85);badge(167,344,'铃响')}else{badge(688,77,'抬头');halo(132,448,98,'#ffdb7c70')}}
+ }
+ if(i===9&&tmp.pin){let [x,y]=tmp.pin;c.save();c.lineWidth=5;c.strokeStyle='#fff9c8';el(x,y,14,14,'#ce533e');c.stroke();haloSpot(x,y,26);c.restore()}
+ if((i===12||i===13)&&tmp.receipts){let N=tmp.receipts;for(let j=0;j<Math.min(3,N);j++)use(273+64*j,374-j*4,1,-.12+.21*j,()=>{
+  shape('M-38 -40H38V40L30 36 19 40 8 36 -2 40 -12 36 -22 40 -30 36 -38 40Z','#fff3d6','#73483c',2);word('已寄',0,-6,'#b14e38',23);word('#'+(j+1),0,22,'#3d4942',19)
+ })}
+ if(i===11&&tmp.checked){haloSpot(373,534,48);badge(280,436,tmp.source===0?'封口完好':'有副本')}
+}
+function animate(now){
+ if(!document.hidden&&!$('modal').open&&(lastFrame<0||((!still||i===9||fxType&&now<=fxStart+fxDelay+fxLength+100)&&now-lastFrame>40))){
+  paint(now);lastFrame=now
+ }
+ requestAnimationFrame(animate)
+}
+function repaint(){paint(performance.now());lastFrame=-1}
+function setViewMode(type=''){
+ $('stage').dataset.mode=type;$('split').hidden=type!=='wipe';$('stage').onclick=null;
+}
+function screenPoint(e){let r=$('view').getBoundingClientRect();return [clamp((e.clientX-r.left)/r.width*W,0,W),clamp((e.clientY-r.top)/r.height*H,0,H)]}
+
+
+function remember(key,value){mem.settings[key]=value}
+function links(l){
+ return '<div class="sources"><a target="_blank" rel="noopener noreferrer" href="'+l.ref+'">看原始出处 ↗</a>'+(l.id==='blind'?'<span>盲测是本课设计</span>':'<a target="_blank" rel="noopener noreferrer" href="'+atlas+'#'+l.id+'">对应图鉴 ↗</a>')+'</div>'
+}
+function promptOf(n){
+ const a=mem.answers[n],l=getLesson(n);
+ return (a?'本次试玩记录\n'+a.pick+'\n\n':'')+'给开发 AI 的口令\n'+l.prompt+(a&&a.extra?'\n'+a.extra:'')
+}
+function status(){
+ let completed=Object.keys(mem.answers).length;
+ $('count').innerHTML='<b>'+completed+'</b> / 15';
+ $('bar').innerHTML=allIds.map(n=>'<span class="'+(n===i?'here':mem.answers[n]?'done':'')+'"></span>').join('');
+ const chapter=Math.floor((i-1)/5);
+ $('round').textContent=chaps[chapter];$('chapter').innerHTML='<em>'+num(chapter+1)+'</em>'+chaps[chapter]+(mem.quick?' · 精选':'');
+ $('chips').innerHTML=allIds.slice(chapter*5,chapter*5+5).map(n=>'<button class="tiny '+(n===i?'active':'')+(mem.answers[n]?' ok':'')+'" data-go="'+n+'"><span>'+(mem.answers[n]?'✓':num(n))+'</span>'+getLesson(n).short+'</button>').join('');
+ $$('[data-go]').forEach(b=>b.onclick=()=>goto(+b.dataset.go));
+ let r=route(),index=r.indexOf(i);
+ $('next').textContent=index===r.length-1?'看我的成果 →':'下一关 →';
+ $('prev').disabled=index===0;
+ const marked=!!mem.answers[i];$('next').disabled=!marked;$('skip').hidden=marked;
+ $('before').hidden=marked;$('feedback').hidden=!marked;
+ $('mobilemode').textContent=mem.quick?'全部 15 关':'精选 5 关';$('quick').textContent=mem.quick?'展开全部 15 关 →':'只体验 5 个重点 →';$('mode').textContent=mem.quick?'完整路线':'快速路线';
+ setPressed($('fav'),mem.favorites.includes(i));
+ $('fav').setAttribute('aria-label',mem.favorites.includes(i)?'取消收藏':'收藏这一关');
+}
+function feedback(){
+ let a=mem.answers[i],l=getLesson(i),oldOpen=$('feedback').querySelector('details')?.open;
+ if(!a){$('feedback').innerHTML='';return}
+ $('feedback').innerHTML='<h3>'+esc(l.lesson)+'</h3><p>'+esc(l.why)+'</p><div class="compare"><b>原来</b><span>'+esc(l.before)+'</span></div><div class="compare after"><b>现在</b><span>'+esc(a.pick)+'</span></div><details '+(oldOpen?'open':'')+'><summary>查看专属口令与出处</summary><p class="prompt">'+esc(promptOf(i))+'</p>'+links(l)+'</details><div class="buttons"><button class="link" id="onecopy">'+icon('copy')+' 复制本关口令</button></div>';
+ $('onecopy').onclick=()=>copy(promptOf(i))
+}
+function finish(pick,extra=''){
+ const fresh=!mem.answers[i];mem.answers[i]={pick,extra};persist();status();feedback();
+ if(fresh&&i!==1&&i!==3&&i!==8)$('next').textContent=(route().indexOf(i)===route().length-1)?'看我的成果 →':'已体验 · 下一关 →'
+}
+function goto(n,scroll=true){
+ if(!allIds.includes(n))return;if(!fast.includes(n))mem.quick=false;
+ if($('modal').open)$('modal').close();
+ clearTimers();tmp={};fxType=0;fxStart=0;curFrame=0;framePaused=null;epoch=performance.now();i=n;mem.last=i;persist();
+ let l=getLesson(i);$('seq').textContent=num(i);$('author').textContent=l.by+' · '+l.name;$('kind').textContent=l.type;$('title').textContent=l.title;$('task').textContent=l.task;
+ $('hud').textContent='第 '+num(i)+' 关';$('feedback').innerHTML='';$('actions').innerHTML='';$('raw').textContent=l.before;
+ setViewMode();speak('');caption('');note('');status();feedback();initTask();repaint();
+ try{history.replaceState(null,'','#'+num(i))}catch{}
+ if(scroll)window.scrollTo({top:0,behavior:'auto'})
+}
+function openMap(){
+ show('选一关，直接上手','<p class="muted">可以跳关。✓ 是已试过的关卡，★ 是你准备常用的方法。</p><div class="buttons group">'+btn('setfast','精选 5 关 · 约 3 分钟','primary')+btn('setfull','完整 15 关')+'</div>'+chaps.map((ch,n)=>'<h3 class="chapterlabel">'+num(n+1)+'　'+ch+'</h3><div class="chapgrid">'+allIds.slice(n*5,n*5+5).map(j=>'<button class="tile '+(j===i?'current ':'')+(mem.answers[j]?'has':'')+'" data-level="'+j+'"><em>'+num(j)+'</em><span class="tick">'+(mem.favorites.includes(j)?'★ ':'')+(mem.answers[j]?'✓':'')+'</span><strong>'+getLesson(j).short+'</strong><span class="small">'+getLesson(j).name+'</span></button>').join('')+'</div>').join('')+'<p class="muted small">精选路线依次体验 01、02、08、09、15。时间是估算，所有关都可以再试。</p>');
+ $$('[data-level]').forEach(b=>b.onclick=()=>goto(+b.dataset.level));
+ $('setfast').onclick=()=>mode(true);$('setfull').onclick=()=>mode(false)
+}
+function mode(v){mem.quick=v;const arr=route();goto(arr.find(x=>!mem.answers[x])||arr[0]);toast(v?'精选路线 · 5 关':'完整路线 · 15 关')}
+function summary(){
+ let s=mem.settings;
+ return ['《晚风邮局》试玩交接','已体验 '+Object.keys(mem.answers).length+' / 15 项。仅为教学试验，没有修改外部工程。',
+ ...[1,4,5,6,7,8,9,10,11,13,14].filter(n=>mem.answers[n]).map(n=>num(n)+' '+getLesson(n).short+'　'+mem.answers[n].pick),
+ '下次先做　'+(allIds.find(j=>!mem.answers[j])?'从第 '+num(allIds.find(j=>!mem.answers[j]))+' 关继续。':'把我收藏的一项用在自己的一个真实片段上，做一份单变量对照。'),
+ '待核对　实际工程版本、人物素材、真人试玩和引擎实测。'].join('\n')
+}
+function pack(end=false,starOnly=false){
+ let done=allIds.filter(n=>mem.answers[n]),used=starOnly?allIds.filter(n=>mem.favorites.includes(n)):done,first=allIds.find(n=>!mem.answers[n]);
+ let doc='# 我的制作人口令 · 晚风邮局\n\n'+summary()+'\n\n'+used.map(j=>'## '+num(j)+' '+getLesson(j).name+' · '+getLesson(j).by+'\n\n'+promptOf(j)+'\n\n'+getLesson(j).ref).join('\n\n');
+ show((end&&done.length===15)?'十五关完成 · 你的开发手册':end?'本次体验小结':'我的口令','<div class="line"><span class="gold">已体验 '+done.length+' / 15　收藏 '+mem.favorites.length+'</span>'+(first?btn('remain','继续第 '+num(first)+' 关','primary'):'<span class="gold">全部完成 ✓</span>')+'</div>'+
+ '<div class="story"><b>下次换对话，把这段一起带走</b><p>'+esc(summary())+'</p>'+btn('copysum','复制交接','secondary')+'</div>'+
+ '<div class="buttons group">'+btn('alldone','体验过的 '+done.length,starOnly?'':'primary')+btn('onlystar','常用收藏 '+mem.favorites.length,starOnly?'primary':'')+'</div>'+
+ (used.length?'<div class="buttons">'+btn('copydoc','复制这份手册')+btn('download','保存为 Markdown')+'</div>':tip(starOnly?'点关卡右上角的星号，收下常用卡。':'先选一关试试，操作后会自动留下口令。'))+
+ used.map(n=>'<details class="story"><summary>'+num(n)+'　'+esc(getLesson(n).name)+' · '+esc(getLesson(n).short)+'</summary><p class="prompt">'+esc(promptOf(n))+'</p><div class="buttons">'+btn('c'+n,'复制口令')+btn('g'+n,'再试本关')+'</div>'+links(getLesson(n))+'</details>').join('')+
+ '<p class="tip">笔记只留在当前浏览器。分享网页不会分享这些内容，换机前请复制或保存。</p><button class="link" id="erase">清空本机体验记录…</button>');
+ if(first)$('remain').onclick=()=>{mem.quick=false;goto(first)};
+ $('copysum').onclick=()=>copy(summary());$('alldone').onclick=()=>pack(end,false);$('onlystar').onclick=()=>pack(end,true);
+ used.forEach(n=>{$('c'+n).onclick=()=>copy(promptOf(n));$('g'+n).onclick=()=>goto(n)});
+ if(used.length){$('copydoc').onclick=()=>copy(doc);$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/markdown;charset=utf-8'}));a.download='晚风邮局_我的AI开发口令.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}
+ $('erase').onclick=()=>{show('确认重新开始？','<p>会清空这台设备的 15 关进度、收藏和笔记。已下载的手册会保留。</p><div class="buttons group">'+btn('cancel','取消','primary')+btn('confirm','确认清空')+'</div>');$('cancel').onclick=()=>pack();$('confirm').onclick=()=>{mem=blank();goto(1)}}
+}
+
+
+function initTask(){
+ const act=html=>$('actions').innerHTML=html,s=mem.settings;
+ switch(i){
+ case 1:{
+  tmp.wipe=s.split>10&&s.split<90?s.split:42;setViewMode('wipe');$('wipe').value=tmp.wipe;
+  const light=['清冷平光','暖色夕照'];
+  act(options(['留左边的平光','留右边的夕照'],'style')+tip('也可以直接点画面任意一侧，移动分界线。'));
+  function move(v){tmp.wipe=v;$('rule').style.left=v+'%';$('labA').hidden=v<26;$('labB').hidden=v>69;caption(v<14?'窗外的光沿着耳朵和海面勾了一圈金边。':v>86?'平光里，猫、桌面与窗外的色调更接近。':'拖动白线，观察猫耳亮边和海面反光。');repaint()}
+  move(tmp.wipe);if(s.light!=null)choose('style',s.light);
+  function saveLight(n){remember('light',n);remember('split',tmp.wipe);choose('style',n);finish('选用'+light[n]+'。'+(n?'保留猫耳的暖边和海面反光，暗部仍能看清爪子。':'保留低对比的窗景和柔和毛色，避免耳缘过曝。'),'先给一组同机位样张，采用我选的'+light[n]+'。')}
+  $('wipe').oninput=e=>{let v=+e.target.value;move(v)};
+  $('wipe').onchange=()=>{let n=tmp.wipe<=50?1:0;remember('split',tmp.wipe);if(s.light==null){finish('用同机位比较平光与夕照，留意耳缘亮边、海面高光和前后景对比。尚未选定光线。');note('你可以再选一个喜欢的版本，后面的场景会沿用它。')}else persist()};
+  on('style',n=>{$('wipe').value=n?0:100;move(n?0:100);note('');saveLight(n)});break
+ }
+ case 2:{
+  const terms=[
+  ['脚底像飘着','接触阴影 Contact Shadow','几何离地','固定灯和镜头看爪底是否有缝。没有缝时，再单独打开接触阴影。'],
+  ['远处看着太平','空气透视 Aerial Perspective','前后景明度过近','先把画面去色，比较近处窗框和远山的明暗差，再决定要不要增加薄雾。'],
+  ['它没在看我','注视方向 Eye Gaze','眼部高光 Catchlight','先只改瞳孔指向。如果对上目光后仍显呆板，再检查高光。']];
+  caption('选一句口语，画面上会标出该检查的位置。');act(options(terms.map(t=>t[0]))+'<div class="field"><input class="entryfield" id="free" maxlength="140" placeholder="或者自己说一句…" aria-label="试写自己的感受">'+btn('translate','翻译','secondary')+'</div>'+tip('本地词表示范。试试“眼神”“远景”或“脚底”。'));
+  const translate=(n,txt)=>{
+   tmp.focus=n;
+   if(n>=0){let x=terms[n];note('<strong>'+x[1]+'</strong><br>也可能是'+x[2]+'。'+x[3]);finish('“'+txt+'” → 对照检查'+x[1]+'和'+x[2]+'。'+x[3])}
+   else{note('本地示例没有对应术语。先把未知的地方留给 AI 核实。');finish('“'+txt+'” → 标出具体场景或时刻，用两种解释设计一份对照，先不要改工程。','这句话超出示例词表，请不要把猜测写成事实。')}
+   repaint()
+  };
+  if(mem.answers[2]){$('free').value=s.phrase||'';tmp.focus=s.focus}
+  on('pick',n=>{let t=terms[n][0];$('free').value=t;remember('phrase',t);remember('focus',n);translate(n,t)});
+  $('translate').onclick=()=>{let t=$('free').value.trim();if(!t)return toast('先写一句自己的感受');let n=/脚|爪|浮|飘|接触|贴上/.test(t)?0:/远|雾|背景|扁|太平|层次/.test(t)?1:/眼|看我|视线|注视|神/.test(t)?2:-1;remember('phrase',t);remember('focus',n);choose('pick',n);translate(n,t)};
+  $('free').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('translate').click()};break
+ }
+ case 3:{
+  tmp.shadow=s.shadow??0;
+  act(range('脚底的接触阴影',0,100,5,tmp.shadow,'%')+options(['关掉阴影','试试 85%']));
+  caption('盯着圈里的爪子。拖动时，它一毫米也没挪。');
+  function shadow(v){tmp.shadow=v;remember('shadow',v);$('control').value=v;$('out').textContent=v+'%';repaint();finish('脚底的接触阴影设为示意强度 '+v+'%。保留爪子的位置和全局光照，只对比贴地感。')}
+  $('control').oninput=e=>{choose('pick',-1);shadow(+e.target.value)};on('pick',n=>shadow(n?85:0));break
+ }
+ case 4:{
+  let goals=['想知道猫在等谁','想让猫信任我'],limits=['船快开了，只能问一句','只剩一次交信机会'];
+  caption('你是一名送信人，船就要开了。店员盯着你手里的信。');speak('给我的？还是……给灯塔的？');
+  act('<b class="gold">第一问 · 最想体验什么？</b>'+options(goals,'g')+'<div id="q2" hidden><b class="gold">第二问 · 为什么不能全选？</b>'+options(limits,'l')+'</div>');
+  on('g',n=>{tmp.g=n;$('q2').hidden=false;choose('l',-1);note('');caption(n?'它把爪子收了回去。怎样让它放下戒心？':'它总往窗外看。谁还没有回来？')});
+  on('l',n=>{remember('goal',tmp.g);remember('limit',n);finish('玩家'+goals[tmp.g]+'。'+limits[n]+'。先做出这一次犹豫，其他内容后置。');note('<strong>本局目标已生效</strong>　第 6、7 关会沿用你的选择。')});break
+ }
+ case 5:{
+  let changes=['目光转向信封','抬头看我','只改一句台词'];act(options(changes));caption('每次选一项，另外两项恢复原样。');speak('嗯。');
+  on('pick',n=>{tmp.variant=n;remember('variant',n);fxType=0;speak(n===2?'你……在码头见过他吗？':'嗯。');if(n===1)startMotion(0,1,1180);
+    let s0=['只让瞳孔朝向桌上的信封','听到招呼后只加一次抬头','只把“嗯”改成“你……在码头见过他吗？”'][n];caption('本轮只动一项 · '+changes[n]);repaint();finish(s0+'。让陌生玩家说说它在意什么，其余动作、构图、光线不动。')});break
+ }
+ case 6:{
+  let scripts=s.goal?['我还不认识你，不敢交给你。','上回拿信的那位，后来就没回来。','……']:['我在等灯塔守夜人。','灯都亮了，他怎么还没回来？','……'];
+  let acts=['直接说破','留一句线索','用目光暗示'];tmp.seen=new Set();caption((s.goal?'目标 · 让猫信任我':'目标 · 想知道它在等谁')+'。比较三种讲法。');
+  act(options(['看 A','看 B','看 C'])+'<div id="decision"></div>');
+  on('pick',n=>{tmp.candidate=n;tmp.seen.add(n);let letter='ABC'[n];fxType=0;speak(scripts[n]);if(n===2)startMotion(0,3,1250);
+   note('<strong>'+letter+' · '+acts[n]+'</strong>　'+(n===2?'它转向窗外的灯塔。':'“'+esc(scripts[n])+'”'));
+   $('decision').innerHTML=tmp.seen.size<2?tip('再试另一个版本，就可以留下一版。'):btn('adopt','留下 '+letter+' 版','secondary wide');
+   if($('adopt'))$('adopt').onclick=()=>{remember('candidate',n);remember('line',scripts[n]);remember('lineGoal',s.goal||0);finish('选 '+letter+' 版，'+acts[n]+'。'+(n===2?'让玩家顺着目光看向灯塔。':scripts[n]),'不要把三版所有细节都加回来。');$('adopt').textContent='已留下 '+letter+' 版 ✓'};repaint()});break
+ }
+ case 7:{
+  let goal=s.goal||0,lim=s.limit||0;let base=s.lineGoal===goal?s.line:null;
+  function begin(){
+   caption((goal?'目标 · 赢得信任':'目标 · 弄清收件人')+'。'+(lim?'只够交一次信。':'来得及问一句。'));speak(base||'信，是给谁的？');note('');
+   if(base==='……')startMotion(0,3,1100);
+   act(flow(['进店','手持信件 × 1'])+options([lim?'出示封面':'先问收件人','直接递信','转身离开']));
+   on('pick',n=>{if(n===2){end('取消离开',true,'船笛响了。信还在你手里。');return}
+    let a=n?'直接递信':(lim?'出示封面':'核对收件人');speak(n?'等等，你确认看过地址了吗？':goal?'你连封蜡都没碰。谢谢你。':'你看邮戳，是灯塔的！');
+    act(flow(['进店',a,'待确认'])+options(['确认交给猫','先收回信'],'branch'));
+    on('branch',m=>{if(m)end(a+'后收回',true,'好，先由你保管。');else if(!n&&goal)end('核对后交信',false,'我来转交。下次见，朋友。');else if(!n)end('核对后交信',false,'我替守夜人签收。');else end('未核对就交信',true,'没有签收凭据，我不能收。')})
+   })}
+  function end(a,kept,line){let st=kept?'信仍在包里 × 1':'已签收 · 背包 × 0';speak(line);act(flow(['进店',a,st])+btn('redo','重走另一条路','secondary wide'));$('redo').onclick=begin;remember('path',a);finish('我试了“'+a+'”，结果是'+st+'。把物品转移放到确认签收那一步，取消或拒收时保留信件。')}
+  begin();break
+ }
+
+
+ case 8:{
+  let v=s.delay??900;tmp.first=null;tmp.tried=new Set();setViewMode('bell');caption('点左下角的铜铃，或按下方按钮。看猫什么时候抬头。');
+  act(range('听到铃声后等待',0,1200,50,v,' ms')+'<div class="buttons group">'+btn('ding',icon('sound')+' 敲铃','primary')+btn('snappy','试 100 ms')+btn('slow','试 900 ms')+'</div><div id="compareMsg" class="tip">先用一个值敲铃，再换一个值。铃声很轻，也可以静音看。</div>');
+  let setVal=n=>{v=n;$('control').value=n;$('out').textContent=n+' ms'};
+  $('control').oninput=e=>setVal(+e.target.value);$('snappy').onclick=()=>setVal(100);$('slow').onclick=()=>setVal(900);
+  let ding=()=>{if(tmp.busy)return;
+   let tested=v;ping();startMotion(tested,2,680);tmp.busy=true;$('ding').disabled=true;$('ding').textContent='听铃声…';caption('铃响了，等店员回应…');tmp.tried.add(tested);
+   later(()=>{caption('预设延迟 '+tested+' ms · 开始抬头');$('ding').textContent='抬头中…'},tested);
+   later(()=>{tmp.busy=false;$('ding').disabled=false;$('ding').innerHTML=icon('sound')+' 再敲一次';
+    let list=Array.from(tmp.tried);$('compareMsg').textContent='试过 '+list.join(' / ')+' ms。'+(list.length<2?'换个数再敲一次，即可选版。':'选一个你喜欢的延迟。');
+    if(list.length>=2){
+     note(options(list.map(n=>n+' ms'),'adopt'));on('adopt',n=>{setVal(list[n]);remember('delay',list[n]);finish('对比过 '+list.join('、')+' ms。我选择铃响后 '+list[n]+' ms 开始抬头。抬头动作仍为 680 ms。');caption('已保留 '+list[n]+' ms · 数值是设定值，不是硬件实测。')})
+    }
+   },tested+690)};
+  $('ding').onclick=ding;$('stage').onclick=ding;break
+ }
+ case 9:{
+  setViewMode('pin');caption('点画面暂停。拖时间条可以找回刚才那一帧。');
+  act('<div class="row"><button class="btn" id="pause">暂停</button><input aria-label="定位回放时刻" type="range" id="seek" min="0" max="3200" step="10" value="0" style="accent-color:var(--gold);flex:1;min-width:52px"></div>'+options(['想调整','请保留'],'kind')+
+  '<textarea class="entryfield" id="memo" rows="2" maxlength="240" aria-label="我的批注" placeholder="键盘听写或打字，例如，转头有点快。"></textarea><div class="buttons group">'+btn('example','试一句示例')+btn('commitNote','收进任务单','secondary')+'</div>');
+  tmp.keep=false;choose('kind',0);on('kind',n=>tmp.keep=!!n);
+  function pin(x,y,t){tmp.pin=[x,y];framePaused=t;let p=[Math.round(x/W*100),Math.round(y/H*100)];tmp.xy=p;caption('定格 '+t.toFixed(2)+' 秒 · 横向 '+p[0]+'% / 纵向 '+p[1]+'%');$('seek').value=Math.round(1000*t);$('pause').textContent='继续';repaint()}
+  $('stage').onclick=e=>{let [x,y]=screenPoint(e);pin(x,y,curFrame)};
+  $('seek').oninput=e=>pin(...(tmp.pin||[598,244]),+e.target.value/1000);
+  $('pause').onclick=()=>{if(framePaused===null)pin(598,244,curFrame);else{epoch=performance.now()-1000*framePaused;framePaused=null;tmp.pin=null;tmp.xy=null;$('pause').textContent='暂停';caption('正在回放 · 再点一下画面定格。')}};
+  $('example').onclick=()=>{if(!tmp.pin)pin(526,236,1.45);$('memo').value=tmp.keep?'保留抬头前看一眼信的动作。':'眼睛动得太快，我看不清它在看什么。'};
+  if(s.memo)$('memo').value=s.memo;
+  $('commitNote').onclick=()=>{let v=$('memo').value.trim();if(!v)return toast('先补一句感受，或者试示例');if(!tmp.pin)pin(598,244,curFrame);remember('memo',v);finish('晚风邮局 · '+framePaused.toFixed(2)+' 秒，横向 '+tmp.xy[0]+'%、纵向 '+tmp.xy[1]+'%。'+(tmp.keep?'保留':'调整')+'“'+v+'”',tmp.keep?'将这项作为下一版的保留条件。':'先做一个可退回的单变量方案。');note('<strong>已存下这一帧的定位和原话。</strong>　再次修改后需重新收进任务单。')};break
+ }
+ case 10:{
+  tmp.seen=new Set();caption('只看上半身。两版都在响铃 180 ms 后抬头。');
+  act(options(['▶ 播放 A','▶ 播放 B'],'ab')+'<div id="vote" hidden>'+options(['更喜欢 A','更喜欢 B','没有差别'],'vote')+'</div>');
+  on('ab',n=>{
+   if(tmp.playing)return;tmp.playing=true;$$('[data-opt=ab]').forEach(b=>b.disabled=true);
+   ping();startMotion(180,n===mem.mix?2:1,1020);let v=n?'B':'A';caption('正在播放 '+v+' 版…');
+   later(()=>{tmp.seen.add(n);tmp.playing=false;$$('[data-opt=ab]').forEach(b=>b.disabled=false);caption(v+' 版结束 · '+(tmp.seen.size<2?'再播放另一版。':'现在凭感觉投一票。'));$('vote').hidden=tmp.seen.size<2},1210)
+  });
+  on('vote',n=>{let choice=['更喜欢 A','更喜欢 B','没有明显偏好'][n],reveal=mem.mix?'A 只抬头，B 同时把眼神转向铃。':'B 只抬头，A 同时把眼神转向铃。';note('<strong>揭晓</strong>　'+reveal+' 两版的动作时间相同。');remember('vote',choice);finish(choice+'。'+reveal+' 这是一次个人偏好，不代表其他玩家。')});break
+ }
+ case 11:{
+  tmp.source=mem.mix;tmp.checked=false;
+  speak('信里约你九点去灯塔，对吧？');caption('你刚进店，信封还没拆。店员怎么知道时间？');
+  act(options(['它不该知道','可能有线索'],'guess')+'<div id="evidence"></div>');
+  on('guess',n=>{let a=$('evidence');a.innerHTML=btn('inspect','查记录 · 谁知道了什么','secondary wide');$('inspect').onclick=()=>{
+   tmp.checked=true;let fact=tmp.source?'昨天，守夜人另寄了一张写着九点的明信片给阿橘。':'没有副本、目击或转述。唯一的信仍封着。';let diff=tmp.source?'角色有来源，玩家没看见。只补一张可看见的明信片。':'角色没有来源。修正发言条件，未知时只问“几点出发？”';
+   a.innerHTML='<div class="info"><strong>玩家看见</strong>　密封的信。<br><strong>角色记录</strong>　'+fact+'<br><strong>处理</strong>　'+diff+'</div>'+btn('opposite','切换另一种证据','wide group');
+   $('opposite').onclick=()=>{tmp.source=1-tmp.source;tmp.checked=false;choose('guess',-1);a.innerHTML=tip('换了一份记录，先做判断再检查。');repaint()};
+   finish('我先猜“'+['它不该知道','可能有线索'][n]+'”。查到'+fact+diff);repaint()
+  }});break
+ }
+ case 12:{
+  caption('这是一份刻意留了漏洞的教学版本。每次测试都从同一封信开始。');tmp.seen=new Set();
+  act(options(['正常点一次','模拟快速双击','模拟断线重试'],'bug'));
+  on('bug',n=>{tmp.seen.add(n);let count=[1,2,2][n];tmp.receipts=count;let label=['单击','相隔 70 ms 的双击','相隔 2 秒的重试'][n];note(row('寄出的信件','1 封',true)+row('生成的回执',count+' 张',count===1)+tip(tmp.seen.has(0)?tmp.seen.size>1?'同一封信出现两张回执，已复现。':'再选一次异常操作。':'再试正常点一次，看看差异。'));caption(label+' · 预计只收一张回执');if(tmp.seen.has(0)&&tmp.seen.size>1)finish('同一封信，单击得一张回执，重复提交却得两张。新增连按和断线重试两条检查。');repaint()});break
+ }
+ case 13:{
+  caption('给一封信编号 M01。测单击、连按、延迟重试，再测两封不同的信。');
+  act(options(['锁按钮 300 ms','按信件编号去重'],'patch')+'<div id="tests"></div>');
+  on('patch',n=>{let a=$('tests');a.innerHTML=btn('run','跑 4 条检查','secondary wide');note('');$('run').onclick=()=>{
+   let cases=[[[0,1]],[[0,1],[70,1]],[[0,1],[2000,1]],[[0,1],[550,2]]];
+   let counts=cases.map(arr=>{let last=-1e4,seen=new Set(),t=0;arr.forEach(([tm,mid])=>{if(n?seen.has(mid):tm-last<300)return;seen.add(mid);last=tm;t++});return t});
+   let exp=[1,1,1,2];let passed=counts.filter((v,j)=>v===exp[j]).length;tmp.receipts=counts[2];
+   note(counts.map((v,j)=>row(['单击','快速双击','2 秒后重试','两封不同信'][j],v+' 张 / 预期 '+exp[j],v===exp[j])).join('')+tip(passed===4?'四条都对，任务单里留住这组测试。':'延迟重试又出了一张。试另一种修法。'));
+   caption('浏览器内运行规则样例 · 通过 '+passed+' / 4');finish((n?'按信件编号去重':'锁按钮 300 ms')+'，示例检查通过 '+passed+'/4。'+(n?'下次改动后重跑同一组。':'延迟重试仍会重复结算，需要修正。'));repaint()
+  }});break
+ }
+ case 14:{
+  caption('同一场景，三条任务。主线负责交信，测试负责复现。谁来做剩下的工作？');
+  act('<div id="jobs"></div>'+options(['也去改交信','只做铃声','只画信封'],'worker'));
+  function work(n){let set=['delivery.gd','bell.wav','letter.svg'][n]||'待分配';$('jobs').innerHTML=row('主线 · 交信规则','delivery.gd',true)+row('测试 · 重放输入','test_mail.gd',true)+row('第三路 · '+['规则','音效','插画'][n],set,n!==0)}
+  work(0);on('worker',n=>{work(n);let val=n===0?'发现两路都在写 delivery.gd。由主线合并规则改动，第三路先做只读检查。':n===1?'把铃声样本单独交付，主线接入后听一次触发时机。':'把信封单独交付，主线接入后核对层级和点击区域。';note((n===0?'<strong>文件冲突</strong>':'<strong>可独立交付</strong>')+'　'+val);finish(val+' 保留同一份交信规则和一份可重放的测试。')});break
+ }
+ case 15:{
+  tmp.restore=false;let s1=s.light===0?'平光':s.light===1?'夕照':'默认夕照',c1=s.delay!=null?s.delay+' ms':'尚未选定';
+  caption('无交接示意 · 光线、眼神、贴地感都可能被重新猜一遍。');speak('昨天做到了哪里？');
+  act(options(['只说“继续”','带记录恢复'],'restore')+tip('演示两种开工方式，不会真的开启新对话。'));
+  on('restore',n=>{
+   tmp.restore=!!n;repaint();
+   if(!n){speak('昨天做到了哪里？');caption('新会话没有拿到之前的选择。');note('只能看出有一间邮局和一名店员。上次为何改、改到了哪一步都不明确。');return}
+   speak(s.line||'我找到上一轮留下的信了。');caption('带着已有记录恢复 · '+s1+' · 响铃延迟 '+c1);
+   note('<strong>恢复结果</strong>　'+s1+'，接触阴影 '+(s.shadow??83)+'%'+(s.shadow==null?'（默认）':'')+'。回应延迟 '+c1+'。'+(s.memo?'<br>你的批注　'+esc(s.memo):'')+'<br>'+btn('replay','重放这一版','group wide'));
+   $('replay').onclick=()=>{ping();startMotion(s.delay??180,2,680)};
+   finish('项目手册保留光线选择“'+s1+'”，反应延迟为'+c1+'。没试过的内容标明待验证。打开“我的口令”可复制本次交接。')
+  });break
+ }
+ }
+}
+
+
+$('map').onclick=openMap;$('pack').onclick=()=>pack();
+$('next').onclick=()=>{let r=route();let n=r[r.indexOf(i)+1];n?goto(n):pack(true)};
+$('skip').onclick=()=>{$('next').onclick()};$('prev').onclick=()=>goto(route()[route().indexOf(i)-1]);$('again').onclick=()=>{goto(i,false);if(i===1){$('wipe').value=42;$('wipe').oninput({target:$('wipe')})}toast('可以重新体验。完成后更新上次的记录。')};
+$('fav').onclick=()=>{let on=!mem.favorites.includes(i);if(on)mem.favorites.push(i);else mem.favorites=mem.favorites.filter(n=>n!==i);persist();status();toast(on?'已收藏，可在“我的口令”里查看':'已取消收藏')};
+$('close').onclick=()=>$('modal').close();$('modal').onclose=()=>repaint();
+$('mobilemode').onclick=$('mode').onclick=$('quick').onclick=()=>mode(!mem.quick);
+$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'晚风邮局 · 15 关制作人体验',url});return}catch(e){if(e.name==='AbortError')return}}copy(url)};
+$('help').onclick=()=>show('怎么体验这 15 关？','<p>你要打磨一款关于送信的小样。可以按顺序玩，或只选几关。先动手，完成后看“原来”和“现在”。喜欢就点星号。最后在“我的口令”复制或下载记录。</p><div class="story"><b>这是现场演示</b><p>画面、时间、选择和第 13 关的规则检查在浏览器里运行。剧情和分析是预设示例，不会发送你的输入，也没有执行任何外部插件。演示中的设置值不等同于真实游戏测量结果。</p></div><h3 class="chapterlabel">来源与改编</h3><p class="muted">命令名以斜杠开头的卡片有原版技能。其他卡片来自公开方法或示例。第 10 关借鉴 Nenly 关于真人判断的经验，盲选流程由本课设计。第 14 关参考 xQc 的任务墙和 Thariq 的分工建议。美术和关卡为本站原创。</p><div class="sources"><a href="'+atlas+'">返回大神 AI 图鉴</a><a href="https://x.com/justalexoki/status/2131875571533861066">任务墙参考 ↗</a></div>'+lessons.map((l,n)=>'<p class="tip"><a target="_blank" rel="noopener noreferrer" href="'+l.ref+'">'+num(n+1)+'　'+l.by+' · '+l.name+' ↗</a></p>').join(''));
+if(location.hash==='#fast'){mem.quick=true}if(location.hash==='#full'){mem.quick=false}
+let startLevel=Number(location.hash.slice(1));if(!allIds.includes(startLevel))startLevel=location.hash==='#fast'||location.hash==='#full'?(route().find(n=>!mem.answers[n])||1):mem.last;
+goto(startLevel,false);
+if(!durable)toast('浏览器未开启本地存储，离开前记得复制。');
+requestAnimationFrame(animate);
+
+</script></body></html>
