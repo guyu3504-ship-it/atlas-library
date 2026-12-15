@@ -99,13 +99,15 @@ body.readingMode main.wrap{max-width:1140px}
 
 #paperTitle:focus{outline:none}.sheetNo{font-variant-numeric:tabular-nums}
 
+.saveBook{text-decoration:none}.saveBook:hover{background:#2b4946}.paper h2 span{display:inline-block;max-width:100%}.paper h2{text-wrap:wrap}
+
 </style></head>
 <body><header><div class="wrap">
 <a class="brand" href="https://guyu3504-ship-it.github.io/atlas-library/library/poteto/" aria-label="返回大神AI图鉴"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><rect transform="rotate(-8 24 24)" x="5" y="5" width="38" height="38" rx="5" fill="#ffc67c"/><g transform="rotate(-8 24 24)" stroke="#153136" stroke-width="2" stroke-linejoin="round" fill="none"><path d="M10 19L24 10 38 19V34H10Z" fill="#f7d498"/><path d="M10 19L24 28 38 19M10 34L20 25M38 34L28 25"/><circle cx="24" cy="26" r="4" fill="#de6846"/></g></svg><div><h1>大神 AI 图鉴</h1><small>THE MAKER'S ARCADE</small></div></a>
 <div class="name"><button class="headbtn" id="map">选关</button><button class="headbtn" id="pack">我的口令</button></div></div></header>
 <main class="wrap">
 <div class="line navtop"><div class="studyTabs" role="group" aria-label="学习方式"><button id="experience" aria-pressed="true">互动体验</button><button id="study" aria-pressed="false">文字精讲</button></div>
-<div class="studyMeta" id="studyMeta" hidden><button class="link" id="decisionMap">怎么选方法</button><button id="saveBook" class="saveBook">下载讲义</button></div><div class="chapter" id="chapter"></div><div class="progress" id="playCount"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
+<div class="studyMeta" id="studyMeta" hidden><button class="link" id="decisionMap">怎么选方法</button><a id="saveBook" class="saveBook" href="./production-notes.md" download="晚风邮局_15关制作人文字精讲.md">下载讲义</a></div><div class="chapter" id="chapter"></div><div class="progress" id="playCount"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
 <div id="book" hidden>
 <aside class="contents" id="contents" aria-label="讲义目录"></aside>
 <div class="reading"><article id="paper" class="paper"></article>
@@ -404,7 +406,13 @@ function asMarkdown(){
  });
  return [...intro,...chapters,'# 判断题解析',...papers.map((p,k)=>'**'+num(k+1)+'　'+'AB'[p.right]+'**　'+p.explain),'---','本讲义使用虚构情境说明方法，示意参数只用于对比。原始资料由各作者发布，本站讲解为独立改编。导出讲义不含个人记录。'].join('\n\n')+'\n'
 }
-function downloadBook(){
+function bookHeading(n,t){const k=[7,5,7,9,6,6,5,6,10,7,7,6,7,10,7][n-1];return '<span>'+esc(t.slice(0,k))+'</span><span>'+esc(t.slice(k))+'</span>'}
+function downloadBook(ev){
+ if(location.protocol==='https:'||location.protocol==='http:'){
+  if(ev?.currentTarget?.id!=='saveBook')$('saveBook').click();
+  return
+ }
+ ev?.preventDefault();
  const a=document.createElement('a'),blob=URL.createObjectURL(new Blob([asMarkdown()],{type:'text/markdown;charset=utf-8'}));
  a.href=blob;a.download='晚风邮局_15关制作人文字精讲.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blob),45000);
 }
@@ -447,7 +455,7 @@ function openRead(n,scroll=true){
  v.last=n;persist();document.title=num(n)+' · '+p.title+'｜晚风邮局';
  redrawToc();
  $('paper').innerHTML='<div class="letters"><div class="postno"><span class="sheetNo">'+num(n)+'</span><div class="edition"><b>'+ch+'</b>'+esc(l.by)+' · '+esc(l.name)+'</div></div><button id="inPlay" class="sheetBtn">体验本关 ↗</button></div>'+
- '<h2 id="paperTitle" tabindex="-1">'+esc(p.title)+'</h2><p class="principle">'+esc(p.idea)+'</p>'+
+ '<h2 id="paperTitle" tabindex="-1">'+bookHeading(n,p.title)+'</h2><p class="principle">'+esc(p.idea)+'</p>'+
  '<section class="part"><h3>回到晚风邮局</h3><p>'+esc(p.seen)+'</p>'+(a?'<div class="mine"><b>你的上次选择</b>'+esc(a.pick)+'</div>':'')+'</section>'+
  '<section class="part"><h3>为什么这样做</h3><p>'+esc(p.why)+'</p></section>'+
  '<section class="part"><h3>换到自己的游戏</h3><p>'+esc(p.example)+'</p></section>'+
