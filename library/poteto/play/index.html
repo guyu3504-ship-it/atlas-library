@@ -107,7 +107,7 @@ body.readingMode main.wrap{max-width:1140px}
 <div class="name"><button class="headbtn" id="map">选关</button><button class="headbtn" id="pack">我的口令</button></div></div></header>
 <main class="wrap">
 <div class="line navtop"><div class="studyTabs" role="group" aria-label="学习方式"><button id="experience" aria-pressed="true">互动体验</button><button id="study" aria-pressed="false">文字精讲</button></div>
-<div class="studyMeta" id="studyMeta" hidden><button class="link" id="decisionMap">怎么选方法</button><a id="saveBook" class="saveBook" href="./production-notes.md" download="晚风邮局_15关制作人文字精讲.md">下载讲义</a></div><div class="chapter" id="chapter"></div><div class="progress" id="playCount"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
+<div class="studyMeta" id="studyMeta" hidden><button class="link" id="decisionMap">怎么选方法</button><a class="saveBook" id="allText" href="./notes.html">读全文</a><a id="saveBook" class="saveBook desktop" href="./production-notes.md" download="晚风邮局_15关制作人文字精讲.md">下载讲义</a></div><div class="chapter" id="chapter"></div><div class="progress" id="playCount"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
 <div id="book" hidden>
 <aside class="contents" id="contents" aria-label="讲义目录"></aside>
 <div class="reading"><article id="paper" class="paper"></article>
@@ -409,7 +409,7 @@ function asMarkdown(){
 function bookHeading(n,t){const k=[7,5,7,9,6,6,5,6,10,7,7,6,7,10,7][n-1];return '<span>'+esc(t.slice(0,k))+'</span><span>'+esc(t.slice(k))+'</span>'}
 function downloadBook(ev){
  if(location.protocol==='https:'||location.protocol==='http:'){
-  if(ev?.currentTarget?.id!=='saveBook')$('saveBook').click();
+  
   return
  }
  ev?.preventDefault();
@@ -433,7 +433,7 @@ function bindToc(){$$('[data-read]').forEach(el=>el.onclick=()=>openRead(+el.dat
 function showToc(){show('文字精讲 · 15 讲',toc());bindToc()}
 function redrawToc(){$('contents').innerHTML=toc();bindToc()}
 function decideHow(){
- show('我现在该用哪一招？','<p class="muted">从眼下的难题出发。编号是查找用的，实际做项目时可以跳着学。</p>'+compass.map(g=>'<div class="pickroute"><b class="gold">'+g[0]+'</b><p>'+g[1]+'</p><div class="buttons">'+g[2].map(n=>'<button class="btn" data-read="'+n+'">'+num(n)+'　'+labels3[n-1]+'</button>').join('')+'</div></div>').join('')+btn('saveFromGuide','下载 15 讲与判断题解析','primary wide'));bindToc();$('saveFromGuide').onclick=downloadBook
+ show('我现在该用哪一招？','<p class="muted">从眼下的难题出发。编号是查找用的，实际做项目时可以跳着学。</p>'+compass.map(g=>'<div class="pickroute"><b class="gold">'+g[0]+'</b><p>'+g[1]+'</p><div class="buttons">'+g[2].map(n=>'<button class="btn" data-read="'+n+'">'+num(n)+'　'+labels3[n-1]+'</button>').join('')+'</div></div>').join('')+'<a class="btn primary wide" href="./production-notes.md" download="晚风邮局_15关制作人文字精讲.md" id="saveFromGuide">下载 15 讲与判断题解析</a>');bindToc();$('saveFromGuide').onclick=downloadBook
 }
 function resolveTest(n){
  const p=getPaper(pageNo),el=$('verdict'),yes=p.right===n;
@@ -714,7 +714,7 @@ function initTask(){
 
 
 $('experience').onclick=returnPlay;$('study').onclick=()=>{if(!reading)openRead(i)};
-$('glance').onclick=()=>openRead(i);$('decisionMap').onclick=decideHow;$('saveBook').onclick=downloadBook;
+$('glance').onclick=()=>openRead(i);$('decisionMap').onclick=decideHow;$('saveBook').onclick=downloadBook;if(location.protocol==='file:'){$('allText').href='./晚风邮局_15讲全文.html';$('saveBook').classList.remove('desktop')}
 $('map').onclick=()=>reading?showToc():openMap();$('pack').onclick=()=>pack();
 $('next').onclick=()=>{let r=route();let n=r[r.indexOf(i)+1];n?goto(n):pack(true)};
 $('skip').onclick=()=>{$('next').onclick()};$('prev').onclick=()=>goto(route()[route().indexOf(i)-1]);$('again').onclick=()=>{goto(i,false);if(i===1){$('wipe').value=42;$('wipe').oninput({target:$('wipe')})}toast('可以重新体验。完成后更新上次的记录。')};
