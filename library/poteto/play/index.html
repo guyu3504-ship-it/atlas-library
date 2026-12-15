@@ -243,6 +243,7 @@ function badge(x,y,s){c.save();c.font='bold 21px system-ui,sans-serif';let v=c.m
 
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function startMotion(delay,kind=2,length=750){
+ if($('stage').getBoundingClientRect().top < -4 && window.innerWidth < 900)$('stage').scrollIntoView({block:'nearest',behavior:'instant'});
  fxStart=performance.now();fxDelay=delay;fxType=kind;fxLength=length;lastFrame=-1
 }
 function paint(now){
@@ -348,7 +349,7 @@ function mode(v){mem.quick=v;const arr=route();goto(arr.find(x=>!mem.answers[x])
 function summary(){
  let s=mem.settings;
  return ['《晚风邮局》试玩交接','已体验 '+Object.keys(mem.answers).length+' / 15 项。仅为教学试验，没有修改外部工程。',
- ...[1,4,5,6,7,8,9,10,11,13,14].filter(n=>mem.answers[n]).map(n=>num(n)+' '+getLesson(n).short+'　'+mem.answers[n].pick),
+ ...[1,2,3,4,5,6,7,8,9,10,11,12,13,14].filter(n=>mem.answers[n]).map(n=>num(n)+' '+getLesson(n).short+'　'+mem.answers[n].pick),
  '下次先做　'+(allIds.find(j=>!mem.answers[j])?'从第 '+num(allIds.find(j=>!mem.answers[j]))+' 关继续。':'把我收藏的一项用在自己的一个真实片段上，做一份单变量对照。'),
  '待核对　实际工程版本、人物素材、真人试玩和引擎实测。'].join('\n')
 }
@@ -544,6 +545,12 @@ $('help').onclick=()=>show('怎么体验这 15 关？','<p>你要打磨一款关
 if(location.hash==='#fast'){mem.quick=true}if(location.hash==='#full'){mem.quick=false}
 let startLevel=Number(location.hash.slice(1));if(!allIds.includes(startLevel))startLevel=location.hash==='#fast'||location.hash==='#full'?(route().find(n=>!mem.answers[n])||1):mem.last;
 goto(startLevel,false);
+window.onhashchange=()=>{
+ const h=location.hash;
+ if(h==='#fast'||h==='#full'){mode(h==='#fast');return}
+ const level=Number(h.slice(1));
+ if(allIds.includes(level)&&level!==i)goto(level)
+};
 if(!durable)toast('浏览器未开启本地存储，离开前记得复制。');
 requestAnimationFrame(animate);
 
