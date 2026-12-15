@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d2329">
-<title>晚风邮局 · 大神 AI 图鉴｜15 关制作人体验</title>
-<meta name="description" content="动手调一盏灯、试一段演出、揪出一个漏洞。用一家海边邮局，亲手体验 15 个 AI 游戏开发方法。"><meta property="og:title" content="晚风邮局｜15 关 AI 游戏制作体验"><meta property="og:description" content="拖动看光线，敲铃试反应，暂停写反馈。挑出适合你的工作流。">
+<title>晚风邮局 · 大神 AI 图鉴｜15 关制作人体验与精讲</title>
+<meta name="description" content="动手调一盏灯、试一段演出、揪出一个漏洞。用一家海边邮局，亲手体验 15 个 AI 游戏开发方法。"><meta property="og:title" content="晚风邮局｜15 关互动体验与文字精讲"><meta property="og:description" content="试玩后读懂方法，带着 15 道情境题练习判断。">
 <style>
 *{box-sizing:border-box}html{color-scheme:dark;-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 :root{--paper:#fff3d9;--gold:#ffcf81;--muted:#adc3bf;--blue:#83d9c5;--line:#355057;--ink:#10272c;--metal:#1d3b40;--bg:#0d2329}
@@ -31,13 +31,87 @@ dialog{background:#10292f;border:1px solid #426165;border-radius:24px;color:var(
 @media(max-width:600px){.wrap{width:94%}.brand small{font-size:8px;letter-spacing:1.35px}.brand{gap:7px}.stamp{width:32px;height:32px}h1{font-size:16px}.name{gap:6px}.headbtn{padding:6px 10px;font-size:13px;min-height:37px}.name .icon{width:16px}.navtop{margin:11px 0}.chapter{font-size:11px;letter-spacing:.04em}.chapter em{font-size:14px;margin-right:5px}.progress{font-size:12px}.bar{gap:3px}.bar span{width:6px;height:5px}.stagehead{padding:9px 12px}.stagehead b{font-size:14px}.stagehead small,.hint{font-size:11px}.under{min-height:0;font-size:13px;line-height:1.5;padding:10px 12px}.card{padding:15px}.card h2{font-size:22px;margin:7px 0}.sub{font-size:14px}.feedback{margin-top:15px;padding-top:12px}.eyebrow{font-size:12px}.num{font-size:22px}.btn{font-size:14px;padding:8px 12px}.label{font-size:11px;top:9px;left:9px;padding:5px 8px}.right{left:auto;right:9px}.knob{width:36px;height:36px}.knob svg{width:23px}.bubble{font-size:14px;padding:9px 12px;bottom:5%}.bubble b{font-size:12px}.fav{height:35px;width:35px}#actions{margin-top:13px}.controls{margin-top:14px}.locked{margin-top:12px}.chapgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tile{padding:10px 8px;gap:6px}.tile strong{font-size:14px}.content{padding:14px}.modalhead{padding:11px 14px}.modalhead h2{font-size:19px}.foot{margin-top:8px;font-size:12px}.headbtn .labeltext{display:none}.buttons{gap:7px}.toolline a{font-size:12px}.pair .btn{padding:7px}.line{gap:8px}}
 @media(max-width:380px){.bar span{width:4px}.headbtn{padding:5px 8px}.wrap{width:95%}.card{padding:13px}.brand small{display:none}.headbtn .icon{display:none}.stagehead small{display:none}.tag{padding:2px 6px}.btn{padding-inline:9px}.pill{padding:6px 10px}.name{gap:5px}.content{padding:12px}.chapter{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.studyTabs{display:inline-flex;gap:3px;align-items:center;border-radius:15px;border:1px solid #446068;padding:4px;background:#10292e;flex-shrink:0}
+.studyTabs button{font-size:15px;line-height:1.3;border-radius:11px;color:#c7dfd9;padding:10px 19px;font-weight:650}
+.studyTabs button[aria-pressed=true]{color:#1c3436;background:var(--gold);box-shadow:0 2px 6px #0714184f}
+.studyTabs button:hover:not([aria-pressed=true]){background:#26464a}
+.studyMeta{display:flex;gap:20px;align-items:center}
+.saveBook{font-size:14px;border-radius:20px;padding:8px 15px;border:1px solid #68827a;color:var(--paper)}
+.navtop{margin:15px 0}
+.glance{margin-top:15px;background:#102b31;padding:12px 15px;border:1px solid #40746e;border-radius:14px;text-align:left;display:block;width:100%;font-size:15px;line-height:1.6}
+.glance span{color:var(--blue);display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:660;margin-bottom:4px}
+.glance:hover{background:#204846;border-color:#7ec6b2}
+#book{display:grid;grid-template-columns:minmax(206px,255px) minmax(0,845px);gap:clamp(16px,3vw,48px);align-items:start;justify-content:center;margin:0 auto 2em}
+body.readingMode main.wrap{max-width:1140px}
+.contents{position:sticky;top:14px;max-height:calc(100dvh - 30px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5a7a78 transparent;padding:8px 12px 8px 0}
+.sideTitle{color:var(--paper);letter-spacing:.025em;font-weight:690;font-size:17px}
+.sideTitle small{font-size:12px;color:var(--muted);font-weight:500}
+.bsection{margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+.bsection h3{font-size:12px;letter-spacing:.07em;color:var(--blue);margin:0 0 6px 8px}
+.bc{display:flex;align-items:center;gap:12px;width:100%;padding:7px 11px;color:#d8e2d9;border:1px solid transparent;line-height:1.34;font-size:15px;border-radius:10px;text-align:left}
+.bc em{font:italic 17px Georgia;color:#94b6b5;width:20px}
+.bc small{color:var(--blue);margin-left:auto;font-size:12px}
+.bc:hover{background:#264647}.bc[aria-current=page]{background:#3e4031;border-color:#af8e59;color:#ffdb9e}.bc[aria-current=page] em{color:#ffcf81}
+.reading{min-width:0}
+.paper{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 10px 40px #031b2088;background:#fcf5e5;color:#273c3d;font-size:17px;line-height:1.88;padding:clamp(30px,4.45vw,63px);overflow-wrap:anywhere;color-scheme:light}
+.paper:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(120deg,#b45939 0 19px,#fcf5e5 19px 36px,#28635f 36px 55px,#fcf5e5 55px 72px)}
+.paper :focus-visible{outline-color:#19645b}
+.paper .letters{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.letters .postno{align-items:center;display:flex;gap:13px}
+.postno .sheetNo{font:italic 40px/1 Georgia,serif;color:#a14426;letter-spacing:-1px}
+.postno .edition{border-left:1px solid #d6c9af;padding-left:13px;font-size:13px;line-height:1.5;color:#566664}
+.edition b{color:#1a5652;letter-spacing:.085em;font-size:14px;display:block}
+.sheetBtn{border:1px solid #b6b79e;border-radius:30px;font-size:14px;line-height:1.4;padding:10px 15px;flex-shrink:0;font-weight:630;color:#205655}
+.sheetBtn:hover{background:#e2eada}
+.paper h2{font-family:Georgia,"Songti SC","STSong","SimSun",serif;font-weight:800;font-size:clamp(27px,2.5vw,37px);line-height:1.34;letter-spacing:.005em;letter-spacing:0;margin:0}
+.paper .principle{color:#15615c;font-size:1.13em;font-weight:650;line-height:1.67;margin:15px 0 22px}
+.paper .part{border-top:1px solid #dbcfb9;padding-top:21px;margin:22px 0}
+.paper h3{font-size:1.07em;color:#954528;line-height:1.5;margin:0 0 8px;font-weight:710}
+.paper .mine{margin:14px 0 0;border-left:3px solid #c8874e;padding:3px 0 3px 14px;font-size:15px;line-height:1.64;color:#65543e}
+.paper .mine b{font-size:13px;display:block;letter-spacing:.05em;color:#914423}
+.paper .fieldnote{background:#e6eddf;border-radius:15px;padding:21px 24px;margin:24px 0 20px;line-height:1.76}
+.paper .fieldnote h3{color:#215855}
+.paper .line{flex-wrap:wrap}
+.fieldnote p{font-size:.95em;margin:8px 0 15px}
+.paper .sendtext{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px;font-weight:650;border-radius:10px;background:#14534e;color:white}
+.paper .sendtext:hover{background:#296863}
+.review{padding-top:6px}
+.review .itemQ{font-weight:630;line-height:1.65;margin:8px 0 15px}
+.review .choice{display:flex;align-items:baseline;gap:12px;padding:12px 16px;margin:9px 0;width:100%;font-size:16px;line-height:1.61;text-align:left;border:1px solid #cfc2a9;border-radius:13px;background:#fffaf0;color:#203a3e}
+.choice i{font:bold 16px Georgia;color:#983e28}
+.review .choice:hover{border-color:#a66240}.review .choice[aria-pressed=true]{background:#f9e4ce;border-color:#ac6942}
+.review .choice.yes[aria-pressed=true]{background:#dfebde;border-color:#33746b}
+.reason{font-size:16px;line-height:1.73;padding:10px 0 2px}
+.reason strong{color:#9b4825}.reason.correct strong{color:#17675c}
+.paper .sources{border-top:1px dashed #cdbb9c;margin-top:24px;padding-top:16px;gap:12px;color:#6d6052}
+.paper a{color:#216461}
+.paper .credit{font-size:13px;line-height:1.65;color:#686550}
+#bookend{margin-top:20px;gap:10px}
+#bookend .btn{min-height:47px}#bookend .nextRead{margin-left:auto}
+.pickroute{margin:18px 0;padding:14px 0;border-top:1px solid var(--line)}
+.pickroute p{font-size:15px;line-height:1.7;margin:6px 0 12px;color:#c3d6d4}
+.bookTip{font-size:12px;line-height:1.54;color:#abc4bf;margin:15px 6px}
+@media(max-width:1050px){.paper{padding:35px 32px}.bc{padding:6px 10px}.chapter{font-size:11px}.studyTabs button{padding:10px 13px}}
+@media(max-width:900px){.navtop .chapter{display:none}#book{display:block}.contents{display:none}.studyMeta{gap:16px}body.readingMode main.wrap{max-width:710px}.btn{line-height:1.52}.studyTabs button{font-size:14px;padding:9px 13px}.bc{min-height:44px}.paper{padding:32px}}
+@media(max-width:600px){.studyTabs button{padding:9px 11px;font-size:13px}.studyTabs{border-radius:13px;padding:3px;gap:2px}.studyTabs button{border-radius:9px}.studyMeta{gap:11px}.studyMeta .link,.saveBook{font-size:13px}.saveBook{padding:6px 9px}.navtop{gap:6px;margin:11px 0}.paper{border-radius:15px;padding:26px 20px 22px;font-size:16.5px;line-height:1.84}.paper:before{height:5px}.paper .letters{gap:6px;margin-bottom:18px}.postno .edition{font-size:11px;padding-left:9px}.edition b{font-size:12px}.postno .sheetNo{font-size:33px}.letters .postno{gap:8px}.paper h2{font-size:26px}.sheetBtn{font-size:13px;padding:9px 11px}.paper .principle{font-size:17px;margin:12px 0 17px}.paper .fieldnote{margin:19px 0 16px;padding:17px}.paper .part{margin:17px 0;padding-top:17px}.paper .mine{font-size:14px}.review .choice{font-size:15px;padding:11px 13px}.reason{font-size:15px}#bookend{margin-top:12px;gap:7px}#bookend .btn{padding:10px 13px}.paper .sources{font-size:13px}.glance{font-size:14px}}
+@media(max-width:365px){.studyTabs button{padding:8px 7px;font-size:12px}.studyMeta{gap:6px}.studyMeta .link,.saveBook{font-size:12px}.paper{padding:23px 15px 18px}.postno .sheetNo{font-size:30px}.edition b{letter-spacing:0}.sheetBtn{font-size:12px;padding:8px}.paper h2{font-size:24px}.navtop .progress{gap:4px}.quickmobile{padding:4px 6px}}
+
+#paperTitle:focus{outline:none}.sheetNo{font-variant-numeric:tabular-nums}
+
 </style></head>
 <body><header><div class="wrap">
 <a class="brand" href="https://guyu3504-ship-it.github.io/atlas-library/library/poteto/" aria-label="返回大神AI图鉴"><svg class="stamp" viewBox="0 0 48 48" aria-hidden="true"><rect transform="rotate(-8 24 24)" x="5" y="5" width="38" height="38" rx="5" fill="#ffc67c"/><g transform="rotate(-8 24 24)" stroke="#153136" stroke-width="2" stroke-linejoin="round" fill="none"><path d="M10 19L24 10 38 19V34H10Z" fill="#f7d498"/><path d="M10 19L24 28 38 19M10 34L20 25M38 34L28 25"/><circle cx="24" cy="26" r="4" fill="#de6846"/></g></svg><div><h1>大神 AI 图鉴</h1><small>THE MAKER'S ARCADE</small></div></a>
 <div class="name"><button class="headbtn" id="map">选关</button><button class="headbtn" id="pack">我的口令</button></div></div></header>
 <main class="wrap">
-<div class="line navtop"><div class="chapter" id="chapter"></div><div class="progress"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
-<div class="layout">
+<div class="line navtop"><div class="studyTabs" role="group" aria-label="学习方式"><button id="experience" aria-pressed="true">互动体验</button><button id="study" aria-pressed="false">文字精讲</button></div>
+<div class="studyMeta" id="studyMeta" hidden><button class="link" id="decisionMap">怎么选方法</button><button id="saveBook" class="saveBook">下载讲义</button></div><div class="chapter" id="chapter"></div><div class="progress" id="playCount"><div class="bar" id="bar"></div><span id="count"></span><button class="mobile quickmobile" id="mobilemode">精选 5 关</button></div></div>
+<div id="book" hidden>
+<aside class="contents" id="contents" aria-label="讲义目录"></aside>
+<div class="reading"><article id="paper" class="paper"></article>
+<div id="bookend" class="line"></div>
+</div></div>
+<div class="layout" id="playPane">
 <div class="visual">
 <div class="preview">
 <div class="stagehead"><div class="row"><i class="live"></i><b>晚风邮局</b><small>海边小店 · 互动小样</small></div><span class="hint" id="hud"></span></div>
@@ -54,6 +128,7 @@ dialog{background:#10292f;border:1px solid #426165;border-radius:24px;color:var(
 <div id="actions"></div><div id="status" role="status"></div>
 <div id="feedback" class="feedback" hidden></div>
 <div class="locked" id="before"><small>你原来可能会说</small><p id="raw"></p></div>
+<button id="glance" class="glance"></button>
 <div class="controls"><button class="btn prev" id="prev" aria-label="上一关">←</button><button class="btn primary next" id="next">下一关 →</button><button class="skip" id="skip">先跳过</button></div>
 </section>
 </div>
@@ -88,7 +163,7 @@ function note(t){$('status').innerHTML=t?'<div class="info">'+t+'</div>':''}
 function show(title,s){$('modaltitle').textContent=title;$('content').innerHTML='<div id="notice" class="notice" hidden></div>'+s;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 async function copy(t){
  try{await navigator.clipboard.writeText(t);toast('已复制，可以带到开发对话');return}catch{}
- let field=document.createElement('textarea');field.className='entryfield';field.readOnly=true;field.value=t;field.rows=6;let parent=$('modal').open?$('content'):$('feedback');parent.prepend(field);field.select();field.setSelectionRange(0,t.length);
+ let field=document.createElement('textarea');field.className='entryfield';field.readOnly=true;field.value=t;field.rows=6;let parent=$('modal').open?$('content'):reading?$('paper'):$('card');parent.prepend(field);field.select();field.setSelectionRange(0,t.length);
  try{if(document.execCommand('copy')){field.remove();toast('已复制');return}}catch{}
  field.scrollIntoView({block:'center'});toast('长按选中的文字即可复制')
 }
@@ -283,7 +358,7 @@ function paint(now){
  if(i===11&&tmp.checked){haloSpot(373,534,48);badge(280,436,tmp.source===0?'封口完好':'有副本')}
 }
 function animate(now){
- if(!document.hidden&&!$('modal').open&&(lastFrame<0||((!still||i===9||fxType&&now<=fxStart+fxDelay+fxLength+100)&&now-lastFrame>40))){
+ if(!reading&&!document.hidden&&!$('modal').open&&(lastFrame<0||((!still||i===9||fxType&&now<=fxStart+fxDelay+fxLength+100)&&now-lastFrame>40))){
   paint(now);lastFrame=now
  }
  requestAnimationFrame(animate)
@@ -303,6 +378,101 @@ function promptOf(n){
  const a=mem.answers[n],l=getLesson(n);
  return (a?'本次试玩记录\n'+a.pick+'\n\n':'')+'给开发 AI 的口令\n'+l.prompt+(a&&a.extra?'\n'+a.extra:'')
 }
+const papers=[{"title":"怎么说清一张图好在哪里？","idea":"先指出差异发生在哪里，再给它起专业名字。","seen":"把分界线挪过猫耳，你会看到耳廓多了一圈暖光。再移到海面，波纹上也有一条亮带。这两处都偏暖，作用却不同。前者把猫从背景里分出来，后者让你相信窗外有一轮低低的太阳。","why":"“有电影感”可能意味着逆光，也可能意味着浅景深、低对比或某种构图。直接把这些词全交给 AI，它会替你决定优先级。两幅图还同时改了色温和光影，所以只能据此选气氛。再想一想，如果去掉某个效果，你喜欢的感觉还剩多少？能回答这个问题，才知道该保留什么。","example":"选角页需要看清发型，海报则可能更需要剪影。拿同一张人像做两版，只改头发边缘的亮度。在游戏实际显示的尺寸下缩小看，发型是否更好认？如果脸反而看不清，就把亮边收回来。","ask":"给你两张参考图。先用手指能指出的位置描述差异，再告诉我相关术语和它影响的观感。选一处做同机位对照，人物与表情保持一致。","test":"你喜欢一张夜景，尤其喜欢人物在暗处也很醒目。第一句需求怎么写？","picks":["让人物头发沿窗边亮一点，保持脸部曝光和背景不变。","做成电影级夜景，加入景深、泛光和体积雾。"],"right":0,"explain":"描述亮边的那句指定了观察位置和保留项。把几种效果一并加上也可能得到好看的图，却很难判断哪一项让人物更醒目。"},{"title":"感觉对了，原因就一定对吗？","idea":"把直觉当作线索，至少留出两种可能的解释。","seen":"你说“它没在看我”。也许猫的瞳孔偏向信封，也许视线已经对上，但眼睛缺少高光，显得没精神。这两种说法都听起来专业，只有前一种直接解释了视线指向。","why":"第 01 关帮你说清看到了什么。这一关要回答为什么。先选一个小改动，让两种解释给出不同的预测。只转瞳孔，如果终于对上目光但仍显呆板，就把“在看谁”和“有没有神采”拆成两个任务。","example":"角色走路像在滑。先看脚掌着地的那几帧，脚底相对地砖有没有移动。脚底在滑，先查移动速度和步幅。脚底稳却像飘着，再查离地距离与阴影。这两种问题的修法完全不同。","ask":"我的原话是「角色走起来像在滑」。请保留这句原话，列出两种可能原因、各自会出现的画面证据，以及只看一段录屏就能先排除哪一种。证据不足时先别改。","test":"玩家说“点击没反应”。你会先让 AI 做哪件事？","picks":["对齐点击记录和首次画面变化，确认输入是否被收到。","把按钮动画统一加快一倍。"],"right":0,"explain":"动画加速只对一种原因有用。先找出输入有没有到达，再看反馈有没有及时出现，能避免在错误的地方反复微调。"},{"title":"听懂一个术语，怎样才算会用？","idea":"能提前预测改动的效果，也能说出它解决不了什么。","seen":"把接触阴影调到零，再拨回 85%。猫爪的位置一直没变，桌面和爪子却像从分开变成贴合。滑杆改变的是眼睛判断接触关系时使用的一条线索。","why":"想象一页纸平放在桌上，再把纸角抬起来。缝隙附近的明暗会变，你会用明暗推测距离。请 AI 拿一件日常物品解释原理，再做一个只调一项的演示。先别听答案，自己猜方向，再动手验证。演示里的 85% 只代表这张画的效果。","example":"椅脚看起来悬空时，先绕到侧面检查椅脚和地面。如果真的留了缝，把模型挪到正确高度。确认贴地以后，再试接触阴影。即使正面截图骗过了眼睛，侧面也可能露出问题。","ask":"用一个日常比喻解释接触阴影。给我同机位、能开关阴影的小样，先让我预测变化。再举一个加强阴影也解决不了的例子，最后请我用自己的话复述。","test":"人物在楼梯上踩空，侧面清楚看得到鞋底和台阶之间的缝。先改什么？","picks":["加深鞋底的阴影，让缝隙不那么显眼。","检查脚部落点、动画与台阶的实际高度。"],"right":1,"explain":"几何间距已经可见，先校正落点。判断自己有没有懂一个概念，可以试着给它找一个明确失效的场景。"},{"title":"怎样让 AI 问出真正重要的问题？","idea":"先决定玩家要做什么取舍，再决定需要哪些功能。","seen":"同一封信，想知道猫在等谁，你会去看邮戳。想让猫信任你，你可能更在意有没有碰过封蜡。再加上“船要开了，只能问一句”，提问顺序立刻有了代价。","why":"让 AI 每次只问一个能改变下一版的问题。先想一想，答案从甲换成乙，这个场景里的动作、信息或后果会改变吗？如果完全一样，先把问题放一边。","example":"做一场赴约戏。想让玩家焦急，就让他看见即将错过的末班车。想让他内疚，就让他看见对方已经等了很久。两版都可以发生在车站，玩家关心的东西却完全不同。先定情绪，才知道镜头该给谁。","ask":"请一次只问我一个会改变场景设计的问题。先问玩家最想做到什么，再找出必须放弃什么。得到答案后，用「玩家想……但只能……于是要选……」写出一段可试玩的情境。","test":"你准备做第一场见面戏，哪一个问题更值得先回答？","picks":["咖啡馆最终需要几套桌椅？","如果玩家只能问一句，他最想确认什么？"],"right":1,"explain":"玩家想确认的事会改变玩家能问的话和对方的反应。桌椅数量可以等场景成立后再定。如果玩法恰好是安排座位，优先级就会反过来。"},{"title":"改完变好了，怎么知道改对了哪里？","idea":"一次改动要能回答一个问题，动手前先写清什么结果算失败。","seen":"让猫看信、抬头、换句台词，都可能让它显得更生动。如果三件事一齐做，试玩者说“它在等人”，你不知道他读懂了眼神，还是从台词里直接听到了答案。","why":"保留原版 A。让 B 只动一处，然后用一句不暗示答案的话验收。比如问“你觉得它最在意什么？”如果两版的人都答不出来，这次眼神修改还没把信息传出去。此时才考虑换动作或补一句话。","example":"想让玩家察觉对方在犹豫。保留台词、表情和配音，只让 B 在回答前停半秒。让没看过剧本的人描述人物的心情。如果他说“游戏好像卡了”，你学到的是这段停顿缺少可见的思考动作。","ask":"保留当前版本。新版本只改回答前的停顿，别动台词、配音、镜头。写下预期效果、一个不带暗示的试玩问题和放弃这次改动的条件。","test":"你已经决定用眼神传达心虚，下一轮应该怎样做？","picks":["比较直视和短暂移开目光，保留声音、镜头和台词。","一版改成低声解释，另一版转身走开，同时换音乐。"],"right":0,"explain":"方向已经确定，这时需要分清眼神本身有没有用。若还在犹豫应该靠语言还是动作来演，第二种比较才更有价值，那是下一关要解决的事。"},{"title":"方向没定时，为什么要先做几版？","idea":"让几个便宜的小样替你做取舍，选好表达方式再打磨细节。","seen":"直说、留线索和看向灯塔，交给玩家的工作量不同。直说能迅速交代任务，线索让人推理，沉默让人观察。假如目标是赢得信任，你还得问，哪一种表演最能让人察觉这只猫有戒心？","why":"第 05 关要找出某个细节有没有用，这里允许多个细节一起变，因为你在挑整套演法。比较时固定角色、起点和想让玩家产生的感受。选中一版也写下另外两版输在哪里，免得下一轮又把所有东西加回来。","example":"同一场迟到的约会，做三段十秒小样。对方直接问“怎么才来”，或把冷掉的茶推过来，或收起桌上的第二套餐具。问观众“你接下来最想做什么？”如果目标是让人想解释迟到，答案比单问哪段最精致更有用。","ask":"把这一幕做成三个成本相近的候选。固定开头、人物与目标，分别靠台词、物件和动作表达。先给我看无评价的版本。我选定后，请帮我写下取舍理由，并建议下一轮只验证哪个细节。","test":"一版同时换了台词和动作，试玩者更喜欢它。你能据此决定什么？","picks":["先保留这一整版，下一轮再单独验证台词。","这句新台词单独拿出来一定更好。"],"right":0,"explain":"这个结果说明玩家更喜欢整套演法。想知道台词是否起作用，把动作固定，单独替换台词再比一次。做项目时完全可以先走第 06 关，再回第 05 关。"},{"title":"点了确认，事情就真的发生了吗？","idea":"把每个按钮翻译成动作前后发生的变化，尤其要看失败后还剩什么。","seen":"在邮局里直接递信，再点确认，店员仍可能拒收。你的手已经点了两次，背包里的信却应该还在。只有店员签收成功，数量才从一变成零。","why":"流程图上写“交信”很简单，点得动的流程会追问谁有权确认、什么时候扣物品、取消后回哪里。先拿假数据把这些分支走一遍，能在做场景动画之前发现规则空白。流程能走通以后，再去引擎里看动作衔接。","example":"角色发出周五的邀请，对方还没答复。此时日历写“等待回复”还是“约会成功”？若拒绝，是否占用当晚行动次数？把发出、待回复、接受、拒绝和撤回各点一遍，逐项核对日历和次数。","ask":"用假数据做一个能点的邀请流程，显示每步的邀请状态、剩余次数和日历。我要能走通接受、拒绝和撤回。没定的扣次规则标成待决，别替我默认。","test":"玩家点了“确认购买”，商店随后提示库存不足。先检查什么？","picks":["把失败提示改成更显眼的红色。","对照操作前后的余额、库存和入包物品。"],"right":1,"explain":"提示颜色影响玩家看不看得懂，账目决定这笔操作有没有出错。先把两边的状态对上，再决定要怎么提示。"},{"title":"“反应太慢”到底慢在哪一段？","idea":"把输入、第一下回应和动作结束分开看，调哪一段就固定另外两段。","seen":"敲铃后，阿橘可以等 100 毫秒，也可以等 900 毫秒才抬头。两次抬头的动作都持续 680 毫秒。你会觉得整只猫快了，其实改动发生在动作开始之前。两个设定之间差了 0.8 秒。","why":"这里有两种时间。玩家想尽快知道“游戏收到我这一下了”，角色却可以花时间组织反应。把它们拆开，就能让操作利落、表演从容。网页数值是演示设定，真实设备上的输入、声音和画面还要在目标游戏里测。","example":"点一次邀请，按钮立刻按下，消息马上进入“已发出”，对方稍后才回复。你可以保留等待带来的紧张感。若按钮、消息、回复全都一起等，玩家很可能以为没点中，又点一次。","ask":"请把这一段拆成输入、界面确认、角色开始回应、动作结束。给一个能反复触发的滑杆，只调回应前的等待。保留默认值，记录我选的值，再说明到游戏里还要测哪些时间。","test":"你想让角色显得犹豫，玩家却一直重复点击。先试哪一版？","picks":["按钮立刻给反馈，角色保持原来的停顿。","把界面确认和角色回答一起推迟。"],"right":0,"explain":"让玩家知道操作已经成功，再把犹豫交给演员。若重复点击减少，角色的情绪又保住了，就找到了值得继续验证的方案。"},{"title":"怎样把“刚才那一下”交给 AI？","idea":"留下别人能找回的时刻、位置和原话，把猜测单独写。","seen":"点一下画面，猫的动作停住了。时间告诉别人看哪一帧，位置告诉别人看信还是眼睛。加一句“它看得太快，我来不及跟过去”，开发者就知道应该观察连续动作。","why":"一张截图很适合指出穿模，判断节奏还得看前后几帧。录屏能告诉你画面发生了什么，通常无法单独证明哪一行代码出了问题。保留版本、操作和一小段上下文，再把“想保留”的细节也圈出来，能避免修好一处又损失另一处。","example":"试写一条批注。“样片 B，04.2 秒，右侧人物的手已经离开杯子，杯子还跟着移动。保留她抬眼的节奏。请对照前后半秒，先找手和杯子第一次分离的帧。”这段话可以交给动画或程序共同排查。","ask":"请把我这段反馈写成可复现的任务单。保留版本、操作、时间、画面位置、原话和别改的部分。分开列可见事实与原因猜测。先给出一个能排除猜测的检查。","test":"你只有一段录像，看见按键图标亮了两次。哪条批注更有帮助？","picks":["程序肯定收到了两次输入，马上重写输入逻辑。","第 3.2 秒和 3.4 秒各亮一次，请对照输入记录核实触发次数。"],"right":1,"explain":"两次亮起也可能是同一段动画重复播放。带时间的批注给出了核对方法，能让接手的人分辨输入和显示问题。"},{"title":"我喜欢的细节，玩家也看得出来吗？","idea":"先让人看，再让人说，最后才公布你改了哪里。","seen":"两版小猫都等 180 毫秒才抬头。一个版本只抬头，另一个还把目光转向铃。倘若你事先听说某一版“添加了眼神追踪”，就会忍不住专门盯着眼睛看。","why":"先问“刚才发生了什么”，听对方主动说到哪些细节。再问偏好，允许他选没区别。换一个人时可以对调播放顺序。喜欢哪版、能否看出差异、能否读懂剧情是三个问题，别拿其中一个替另外两个作答。","example":"你想让玩家发现对方在撒谎。先让他看一段完整对话，问“你信这句话吗？为什么？”如果玩家看见移开目光，却理解成害羞，说明动作已经可见，传递的意思还需要调整。","ask":"把两版做成无提示的 A/B 对照，隐藏改动说明。先请试玩者自由描述，再记录偏好和理由，允许没差别。最后揭晓改动，并标明哪些结论还需要换人验证。","test":"一位朋友选了 B，因为觉得它“反应快”。两版启动时间其实相同。你怎么记录？","picks":["B 的启动速度更快，可以定为标准。","这位朋友觉得 B 更快，启动设定相同，继续查他看见的第一处变化。"],"right":1,"explain":"感受到的快慢值得记录，但不能替代计时。先找出对方看到的线索，再换人验证，避免把一个人的偏好写成全体玩家的结论。"},{"title":"角色知道的事，玩家从哪儿看出来？","idea":"把世界里发生的事、角色知道的事和玩家看见的事分别写下来。","seen":"信封还密封着，阿橘却知道约的是九点。若昨天它收过另一张明信片，这句台词讲得通，只是玩家少看了一条线索。若从来没人告诉过它，台词的触发条件就错了。","why":"把最能动摇你判断的一条证据拿掉，问结果会不会跟着变。删去明信片，猫仍能说出九点，就该查它从哪里读到了时间。如果它有来源，再想想玩家此刻应该觉得合理，还是应该暂时起疑。悬念可以晚点解释，但作者要能解释。","example":"朋友忽然知道你昨晚临时改约。画出信息经过的路径。谁在场？谁发过消息？什么时候到达？让同一份存档分别有、无这条消息。若角色反应完全相同，就要检查它是否直接读了只有系统才知道的记录。","ask":"把这段剧情拆成世界事实、每个角色的已知信息、玩家此时可见的线索。找出最可疑的一句台词。拿掉一条信息来源，预测台词应该怎样变，再给一个最小对照。","test":"角色有可靠消息来源，玩家却不知道。你希望玩家此刻就相信她。怎么改最省？","picks":["删掉她所有关于这件事的台词。","在对话前让玩家瞥见那条有时间戳的消息。"],"right":1,"explain":"角色已经有依据，缺的是玩家能看见的因果线索。补上关键一环就够了。如果本来要制造疑点，可以推迟展示这条证据。"},{"title":"正常玩十次，为什么还会漏掉问题？","idea":"先写一条无论怎么操作都应该成立的规则，再试着打破它。","seen":"一封信成功寄出，只应该有一张有效回执。正常点一次得一张，看不出问题。相隔 70 毫秒点两次，或在断线后重试，示例里同一封信就拿到了第二张回执。","why":"重复走顺利的路径，主要检验同一件事能否稳定发生。要找遗漏，就改动操作顺序、间隔或中断位置。一次只改一个条件，留下尽可能短的操作步骤，别人才能分辨是连按、重进还是读档触发了错误。","example":"一次约会只能推进一天。试着在结算动画出现时退出，再读档继续。记录开始日期、约会编号和最终日期。若一次约会推进了两天，这三个值比“存档偶尔有问题”更有用。","ask":"先写出这项功能始终应该满足的一条规则。给我一次正常操作和两种最小异常操作，分别列出初始条件、动作、预计结果、实际结果。没有跑过的留空。先复现再修。","test":"每日奖励已经能正常领取。现在只够再做一次检查，选哪一个？","picks":["从第二天开始，照常再领一次。","在发奖后、界面刷新前退出，再进入同一天的领取页。"],"right":1,"explain":"第二天再领检查了新一天能不能领。中途退出更能检验同一天会不会重复发奖。选择取决于你本轮想保护的那条规则。"},{"title":"旧问题修好了，怎么防止它回来？","idea":"保留一组能让旧版出错、让新版通过、也能保护正常操作的检查。","seen":"锁按钮 300 毫秒，能挡住 70 毫秒后的第二次点击，却拦不住两秒后的重试。按信件编号记录签收，就能认出同一封信。教学样例里，前者通过三项，后者通过四项。","why":"先找准什么算“同一件事”。如果只追求回执永远是一张，把第二封真正不同的信也拦掉，也会通过前面几项测试。所以最后一项要特意放进两封不同的信。四项都过只覆盖了这四种输入，重新启动后是否还记得签收需要另测。","example":"把日程奖励的记录关联到那一次完成的活动。重试同一次活动不能再发奖，同一天合法完成的另一场活动仍应发奖。保留这两种样例，下次改存档时重新跑，确认修复还在。","ask":"用同一份样例让旧版本先失败，再做最小修改。在结算处区分重复请求和合法新事件。用单次、连按、延迟重试、两个独立事件复测。写清每项预期和实测，并把检查保留下来。","test":"已经挡住所有重复奖励。哪一个结果能暴露修得过头？","picks":["同一天完成另一场合法活动，却领不到它的奖励。","同一次活动重试没有多发。"],"right":0,"explain":"修复既要挡住错误行为，也要保护原本允许的行为。把这两个方向都留在测试里，才能防止下一次把规则收得过紧。"},{"title":"多个 AI 一起干，谁决定最后效果？","idea":"把可独立交付的工作并行做，共同依赖的约定先由一个人定。","seen":"主线写交信规则，另一路复现错误，第三路制作铃声或画信封。两路都改同一个脚本，合并时很容易撞车。即使文件名完全不同，成品仍可能出错。","why":"举个更隐蔽的例子。程序等半秒才播放提示音，音频开头又留了半秒静音。两边单独检查都说自己留了半秒，合起来玩家足足等一秒。分工前先说清谁控制时间、事件从哪一刻算起、最后由谁放进游戏听。","example":"要做一段赴约演出，主线确定“门打开”为起点。动画交第一帧和动作时长，音效交去掉开头静音的脚步声，测试交带时间标记的回放。主线逐项接入，每加一项就从同一个存档重播。","ask":"把当前目标拆成主线和最多两项独立任务。每项列输入、允许修改的文件、共同约定、交付物和验收动作。先找文件冲突，再查单位、触发时机和谁做最终决定。没有独立任务就串行。","test":"两路 AI 各自改不同文件，合起来铃声却晚了一秒。先核对什么？","picks":["事件触发时间和音频开头的静音时长。","再开一个对话，把两个文件分别重做。"],"right":0,"explain":"先对照两端的时间约定。能指出哪一端应该保留等待，才知道究竟该改代码、剪音频，还是调整两边的分工。"},{"title":"明天换个对话，怎样接着做？","idea":"长期决定写进项目手册，今天做到哪儿写进交接，能恢复的文件另行保存。","seen":"只说“继续”，新的对话可能猜对气氛，却猜不到你为什么留下这道夕照。带上记录，才能把选择过的光线、延迟和批注一起找回来。页面恢复的是当前浏览器存过的选择，换设备还得带走记录。","why":"把三种东西分开放。项目手册写已经确认、以后仍成立的规则。交接写版本、这轮尝试、证据、未决问题和下次第一个动作。工程与素材保留能打开的版本及位置。只存一篇总结，下一位即使读懂了，也可能找不到能接着改的文件。","example":"例如手册写“玩家点邀请后要立即看到已发送”。交接写“样片 B 试过 100 毫秒与 900 毫秒，偏好前者，真机未测”。工程写实际提交号与场景路径。下次先打开那个版本重放一次，再决定是否继续调。","ask":"收工时把长期决定、当日实验和可恢复文件分开列。写明实际版本、素材位置、复现步骤、验证结果、未测项和下一步。找不到文件就标缺失。新会话先核对版本并重现上一轮结果，再修改。","test":"你在一段样片里偏爱 100 毫秒的回应。应该怎样交接？","picks":["以后所有角色统一等 100 毫秒。","记下样片、对照值和偏好，把实际游戏里的验证留作下一步。"],"right":1,"explain":"一次偏好先留在实验记录里。只有在目标场景验证并明确采用后，才把适用范围写入项目手册。下次能依据记录复现，才算真正接上了。"}],labels3=["观察光线","翻译感受","理解术语","确定目标","缩小改动","比较演法","走通流程","调节手感","暂停批注","盲测偏好","核对信息","寻找漏洞","验证修复","并行分工","跨天交接"],compass=[["我说不清哪里好、哪里怪","01 指出画面差异，02 给感觉找两个解释，03 用一个开关验证自己的理解。",[1,2,3]],["我知道要做一幕戏，可还没想好怎么演","04 先问玩家要取舍什么。方向没定就用 06 比较多版，方向定了再用 05 单独改一处。",[4,6,5]],["点起来不对劲","点完东西没了，走 07 查状态。反应太慢，走 08 拆时间。说不清哪一刻出错，先用 09 定位。",[7,8,9]],["故事我能看懂，玩家却不信","10 先听玩家怎么描述。若他质疑角色怎么知道某件事，用 11 找出角色与玩家各自掌握的证据。",[10,11]],["问题偶尔出现，修了还怕再犯","12 找到最短复现步骤，13 用同一组检查对比修复前后。别漏掉本来就应该成功的情况。",[12,13]],["几个对话一起做，第二天又得从头说","14 把今天的职责和共同约定定清楚，15 给明天的人留下能打开的版本、证据和第一个动作。",[14,15]]];
+
+let reading=false, pageNo=1;
+const lessonChapters=['说清你的感受','把设想做成体验','验证与交接'];
+const readUrl=j=>url+'?v=3#read'+num(j);
+const getPaper=n=>papers[n-1];
+const bookStore=()=>{
+ if(!mem.guide||typeof mem.guide!=='object'||!mem.guide.votes)mem.guide={last:1,votes:{}};
+ return mem.guide
+};
+function sourceLabel(n){
+ if(n===10)return '真人判断的启发来自 Nenly。盲选题和解析由本讲义设计。';
+ if(n===14)return '分工参考 Thariq 的分享与 xQc 的任务墙。本文的音效协作案例为教学示例。';
+ return '本关由公开'+(getLesson(n).type==='技能'?'技能':'方法')+'改编。讲解、练习和判断题为本站编写。'
+}
+function asMarkdown(){
+ const intro=['# 晚风邮局｜15 关游戏制作人讲义','学这 15 招，可以先问自己三个问题。我想让玩家感到什么？哪种改动可能做到？看到什么结果，我愿意推翻自己的判断？每关有一段体验回顾、一个可迁移到项目的例子、一句可以交给 AI 的提示词和一道判断题。答案在书末。','[打开完整互动版]('+url+'?v=3#full) · [从第 01 讲开始读]('+readUrl(1)+')','## 我现在该用哪一招？',...compass.map(r=>'**'+r[0]+'**  \n'+r[1])];
+ const chapters=papers.map((p,k)=>{
+ let j=k+1,l=getLesson(j);
+ return [(k%5===0?'# 第 '+(k/5+1)+' 章　'+lessonChapters[k/5]+'\n\n':'')+'## '+num(j)+'　'+p.title,
+ l.by+' · '+l.name+'　｜　[互动体验]('+url+'?v=3#'+num(j)+') · [方法出处]('+l.ref+')',
+ '> '+p.idea,'### 回到晚风邮局',p.seen,'### 为什么这样做',p.why,'### 换到自己的游戏',p.example,
+ '**可以这样问 AI**','> '+p.ask,'**换一个场景，你会怎么选？**',p.test,'- A　'+p.picks[0]+'\n- B　'+p.picks[1],sourceLabel(j)].join('\n\n')
+ });
+ return [...intro,...chapters,'# 判断题解析',...papers.map((p,k)=>'**'+num(k+1)+'　'+'AB'[p.right]+'**　'+p.explain),'---','本讲义使用虚构情境说明方法，示意参数只用于对比。原始资料由各作者发布，本站讲解为独立改编。导出讲义不含个人记录。'].join('\n\n')+'\n'
+}
+function downloadBook(){
+ const a=document.createElement('a'),blob=URL.createObjectURL(new Blob([asMarkdown()],{type:'text/markdown;charset=utf-8'}));
+ a.href=blob;a.download='晚风邮局_15关制作人文字精讲.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blob),45000);
+}
+function showMode(val){
+ reading=val;
+ $('book').hidden=!val;$('playPane').hidden=val;$('chapter').hidden=val;$('playCount').hidden=val;$('studyMeta').hidden=!val;
+ document.body.classList.toggle('readingMode',val);
+ setPressed($('experience'),!val);setPressed($('study'),val);
+ $('map').innerHTML=icon('map')+(val?'目录':'选关');
+ $('mode').hidden=val;$('share').textContent=val?'分享本讲':'分享体验';
+ if(!val)document.title='晚风邮局 · 大神 AI 图鉴｜15 关制作人体验与精讲'
+}
+function toc(){
+ const votes=bookStore().votes,done=allIds.filter(j=>votes[j]===0||votes[j]===1).length;
+ return '<div class="line sideTitle">晚风邮局<small>已作答 '+done+' / 15</small></div>'+lessonChapters.map((ch,k)=>'<section class="bsection"><h3>'+num(k+1)+'　'+ch+'</h3>'+allIds.slice(5*k,5*k+5).map(j=>'<button class="bc" data-read="'+j+'" '+(j===pageNo?'aria-current="page"':'')+'><em>'+num(j)+'</em>'+labels3[j-1]+'<small>'+(votes[j]===0||votes[j]===1?'已答':'')+'</small></button>').join('')+'</section>').join('')+'<div class="bookTip">判断题可以跳过或重答。答题和试玩进度分开记录。下载的讲义包含 15 讲及题解，不含个人笔记。</div>'
+}
+function bindToc(){$$('[data-read]').forEach(el=>el.onclick=()=>openRead(+el.dataset.read))}
+function showToc(){show('文字精讲 · 15 讲',toc());bindToc()}
+function redrawToc(){$('contents').innerHTML=toc();bindToc()}
+function decideHow(){
+ show('我现在该用哪一招？','<p class="muted">从眼下的难题出发。编号是查找用的，实际做项目时可以跳着学。</p>'+compass.map(g=>'<div class="pickroute"><b class="gold">'+g[0]+'</b><p>'+g[1]+'</p><div class="buttons">'+g[2].map(n=>'<button class="btn" data-read="'+n+'">'+num(n)+'　'+labels3[n-1]+'</button>').join('')+'</div></div>').join('')+btn('saveFromGuide','下载 15 讲与判断题解析','primary wide'));bindToc();$('saveFromGuide').onclick=downloadBook
+}
+function resolveTest(n){
+ const p=getPaper(pageNo),el=$('verdict'),yes=p.right===n;
+ [0,1].forEach(k=>{setPressed($('pickRead'+k),n===k);$('pickRead'+k).classList.toggle('yes',p.right===k&&yes)});
+ el.className='reason'+(yes?' correct':'');el.hidden=false;
+ el.innerHTML='<strong>'+(yes?'你抓到了关键。':'这里更适合选 '+'AB'[p.right]+'。')+'</strong>'+esc(p.explain)
+}
+function voteRead(n){bookStore().votes[pageNo]=n;persist();resolveTest(n);redrawToc()}
+function returnPlay(){
+ if(!reading)return;
+ if(pageNo!==i){goto(pageNo);return}
+ showMode(false);window.scrollTo({top:0,behavior:'auto'});repaint();
+ try{history.replaceState(null,'','#'+num(i))}catch{}
+}
+function openRead(n,scroll=true){
+ if(!allIds.includes(n))return;
+ if($('modal').open)$('modal').close();
+ pageNo=n;showMode(true);const p=getPaper(n),l=getLesson(n),v=bookStore(),a=mem.answers[n],ch=lessonChapters[Math.floor((n-1)/5)];
+ v.last=n;persist();document.title=num(n)+' · '+p.title+'｜晚风邮局';
+ redrawToc();
+ $('paper').innerHTML='<div class="letters"><div class="postno"><span class="sheetNo">'+num(n)+'</span><div class="edition"><b>'+ch+'</b>'+esc(l.by)+' · '+esc(l.name)+'</div></div><button id="inPlay" class="sheetBtn">体验本关 ↗</button></div>'+
+ '<h2 id="paperTitle" tabindex="-1">'+esc(p.title)+'</h2><p class="principle">'+esc(p.idea)+'</p>'+
+ '<section class="part"><h3>回到晚风邮局</h3><p>'+esc(p.seen)+'</p>'+(a?'<div class="mine"><b>你的上次选择</b>'+esc(a.pick)+'</div>':'')+'</section>'+
+ '<section class="part"><h3>为什么这样做</h3><p>'+esc(p.why)+'</p></section>'+
+ '<section class="part"><h3>换到自己的游戏</h3><p>'+esc(p.example)+'</p></section>'+
+ '<div class="fieldnote"><h3>可以这样问 AI</h3><p>'+esc(p.ask)+'</p><button class="sendtext" id="copyAsk">'+icon('copy')+'复制这句提示词</button></div>'+
+ '<section class="review"><h3>换一个场景，你会怎么选？</h3><p class="itemQ">'+esc(p.test)+'</p>'+p.picks.map((x,k)=>'<button class="choice" id="pickRead'+k+'" aria-pressed="false"><i>'+'AB'[k]+'</i>'+esc(x)+'</button>').join('')+
+ '<div role="status" id="verdict" hidden></div></section>'+links(l)+'<p class="credit">'+sourceLabel(n)+'</p>';
+ $('inPlay').onclick=returnPlay;$('copyAsk').onclick=()=>copy(p.ask);
+ [0,1].forEach(k=>$('pickRead'+k).onclick=()=>voteRead(k));
+ if([0,1].includes(v.votes[n]))resolveTest(v.votes[n]);
+ $('bookend').innerHTML=(n>1?btn('prevRead','← 上一讲'):'')+btn('redoPlay','体验 '+num(n)+' 关','')+btn('nextRead',n===15?'怎么选方法 →':'下一讲 →','primary nextRead');
+ if(n>1)$('prevRead').onclick=()=>openRead(n-1);
+ $('nextRead').onclick=()=>n===15?decideHow():openRead(n+1);
+ $('redoPlay').onclick=returnPlay;
+ try{history.replaceState(null,'','#read'+num(n))}catch{}
+ if(scroll){window.scrollTo({top:0,behavior:'auto'});$('paperTitle').focus({preventScroll:true})}
+ const active=$('contents').querySelector('[aria-current="page"]');
+ if(active&&$('contents').clientHeight>0){const col=$('contents');if(active.offsetTop<col.scrollTop||active.offsetTop+active.offsetHeight>col.scrollTop+col.clientHeight)col.scrollTop=active.offsetTop-col.clientHeight*.52}
+}
+function requestedReading(h){
+ const m=/^#read(\d{1,2})?$/.exec(h);
+ if(!m)return 0;
+ const j=m[1]?Number(m[1]):mem.guide?.last;
+ return allIds.includes(j)?j:1
+}
+
 function status(){
  let completed=Object.keys(mem.answers).length;
  $('count').innerHTML='<b>'+completed+'</b> / 15';
@@ -331,9 +501,10 @@ function finish(pick,extra=''){
  if(fresh&&i!==1&&i!==3&&i!==8)$('next').textContent=(route().indexOf(i)===route().length-1)?'看我的成果 →':'已体验 · 下一关 →'
 }
 function goto(n,scroll=true){
- if(!allIds.includes(n))return;if(!fast.includes(n))mem.quick=false;
+ if(!allIds.includes(n))return;if(reading)showMode(false);if(!fast.includes(n))mem.quick=false;
  if($('modal').open)$('modal').close();
  clearTimers();tmp={};fxType=0;fxStart=0;curFrame=0;framePaused=null;epoch=performance.now();i=n;mem.last=i;persist();
+ $('glance').innerHTML='<span>读懂这一关 <b>文字精讲 →</b></span>'+esc(getPaper(i).idea);
  let l=getLesson(i);$('seq').textContent=num(i);$('author').textContent=l.by+' · '+l.name;$('kind').textContent=l.type;$('title').textContent=l.title;$('task').textContent=l.task;
  $('hud').textContent='第 '+num(i)+' 关';$('feedback').innerHTML='';$('actions').innerHTML='';$('raw').textContent=l.before;
  setViewMode();speak('');caption('');note('');status();feedback();initTask();repaint();
@@ -341,9 +512,9 @@ function goto(n,scroll=true){
  if(scroll)window.scrollTo({top:0,behavior:'auto'})
 }
 function openMap(){
- show('选一关，直接上手','<p class="muted">可以跳关。✓ 是已试过的关卡，★ 是你准备常用的方法。</p><div class="buttons group">'+btn('setfast','精选 5 关 · 约 3 分钟','primary')+btn('setfull','完整 15 关')+'</div>'+chaps.map((ch,n)=>'<h3 class="chapterlabel">'+num(n+1)+'　'+ch+'</h3><div class="chapgrid">'+allIds.slice(n*5,n*5+5).map(j=>'<button class="tile '+(j===i?'current ':'')+(mem.answers[j]?'has':'')+'" data-level="'+j+'"><em>'+num(j)+'</em><span class="tick">'+(mem.favorites.includes(j)?'★ ':'')+(mem.answers[j]?'✓':'')+'</span><strong>'+getLesson(j).short+'</strong><span class="small">'+getLesson(j).name+'</span></button>').join('')+'</div>').join('')+'<p class="muted small">精选路线依次体验 01、02、08、09、15。时间是估算，所有关都可以再试。</p>');
+ show('选一关，直接上手',btn('resumeReading',mem.guide?.last?'继续读第 '+num(mem.guide.last)+' 讲 →':'阅读 15 关文字精讲 →','secondary wide')+'<p class="muted">可以跳关。✓ 是已试过的关卡，★ 是你准备常用的方法。</p><div class="buttons group">'+btn('setfast','精选 5 关 · 约 3 分钟','primary')+btn('setfull','完整 15 关')+'</div>'+chaps.map((ch,n)=>'<h3 class="chapterlabel">'+num(n+1)+'　'+ch+'</h3><div class="chapgrid">'+allIds.slice(n*5,n*5+5).map(j=>'<button class="tile '+(j===i?'current ':'')+(mem.answers[j]?'has':'')+'" data-level="'+j+'"><em>'+num(j)+'</em><span class="tick">'+(mem.favorites.includes(j)?'★ ':'')+(mem.answers[j]?'✓':'')+'</span><strong>'+getLesson(j).short+'</strong><span class="small">'+getLesson(j).name+'</span></button>').join('')+'</div>').join('')+'<p class="muted small">精选路线依次体验 01、02、08、09、15。时间是估算，所有关都可以再试。</p>');
  $$('[data-level]').forEach(b=>b.onclick=()=>goto(+b.dataset.level));
- $('setfast').onclick=()=>mode(true);$('setfull').onclick=()=>mode(false)
+ $('resumeReading').onclick=()=>openRead(mem.guide?.last||i);$('setfast').onclick=()=>mode(true);$('setfull').onclick=()=>mode(false)
 }
 function mode(v){mem.quick=v;const arr=route();goto(arr.find(x=>!mem.answers[x])||arr[0]);toast(v?'精选路线 · 5 关':'完整路线 · 15 关')}
 function summary(){
@@ -366,7 +537,7 @@ function pack(end=false,starOnly=false){
  $('copysum').onclick=()=>copy(summary());$('alldone').onclick=()=>pack(end,false);$('onlystar').onclick=()=>pack(end,true);
  used.forEach(n=>{$('c'+n).onclick=()=>copy(promptOf(n));$('g'+n).onclick=()=>goto(n)});
  if(used.length){$('copydoc').onclick=()=>copy(doc);$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/markdown;charset=utf-8'}));a.download='晚风邮局_我的AI开发口令.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}}
- $('erase').onclick=()=>{show('确认重新开始？','<p>会清空这台设备的 15 关进度、收藏和笔记。已下载的手册会保留。</p><div class="buttons group">'+btn('cancel','取消','primary')+btn('confirm','确认清空')+'</div>');$('cancel').onclick=()=>pack();$('confirm').onclick=()=>{mem=blank();goto(1)}}
+ $('erase').onclick=()=>{show('确认重新开始？','<p>会清空本浏览器的试玩进度、精讲答题、收藏和笔记。已下载的手册会保留。</p><div class="buttons group">'+btn('cancel','取消','primary')+btn('confirm','确认清空')+'</div>');$('cancel').onclick=()=>pack();$('confirm').onclick=()=>{mem=blank();goto(1)}}
 }
 
 
@@ -534,22 +705,25 @@ function initTask(){
 }
 
 
-$('map').onclick=openMap;$('pack').onclick=()=>pack();
+$('experience').onclick=returnPlay;$('study').onclick=()=>{if(!reading)openRead(i)};
+$('glance').onclick=()=>openRead(i);$('decisionMap').onclick=decideHow;$('saveBook').onclick=downloadBook;
+$('map').onclick=()=>reading?showToc():openMap();$('pack').onclick=()=>pack();
 $('next').onclick=()=>{let r=route();let n=r[r.indexOf(i)+1];n?goto(n):pack(true)};
 $('skip').onclick=()=>{$('next').onclick()};$('prev').onclick=()=>goto(route()[route().indexOf(i)-1]);$('again').onclick=()=>{goto(i,false);if(i===1){$('wipe').value=42;$('wipe').oninput({target:$('wipe')})}toast('可以重新体验。完成后更新上次的记录。')};
 $('fav').onclick=()=>{let on=!mem.favorites.includes(i);if(on)mem.favorites.push(i);else mem.favorites=mem.favorites.filter(n=>n!==i);persist();status();toast(on?'已收藏，可在“我的口令”里查看':'已取消收藏')};
 $('close').onclick=()=>$('modal').close();$('modal').onclose=()=>repaint();
 $('mobilemode').onclick=$('mode').onclick=$('quick').onclick=()=>mode(!mem.quick);
-$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'晚风邮局 · 15 关制作人体验',url});return}catch(e){if(e.name==='AbortError')return}}copy(url)};
-$('help').onclick=()=>show('怎么体验这 15 关？','<p>你要打磨一款关于送信的小样。可以按顺序玩，或只选几关。先动手，完成后看“原来”和“现在”。喜欢就点星号。最后在“我的口令”复制或下载记录。</p><div class="story"><b>这是现场演示</b><p>画面、时间、选择和第 13 关的规则检查在浏览器里运行。剧情和分析是预设示例，不会发送你的输入，也没有执行任何外部插件。演示中的设置值不等同于真实游戏测量结果。</p></div><h3 class="chapterlabel">来源与改编</h3><p class="muted">命令名以斜杠开头的卡片有原版技能。其他卡片来自公开方法或示例。第 10 关借鉴 Nenly 关于真人判断的经验，盲选流程由本课设计。第 14 关参考 xQc 的任务墙和 Thariq 的分工建议。美术和关卡为本站原创。</p><div class="sources"><a href="'+atlas+'">返回大神 AI 图鉴</a><a href="https://x.com/justalexoki/status/2131875571533861066">任务墙参考 ↗</a></div>'+lessons.map((l,n)=>'<p class="tip"><a target="_blank" rel="noopener noreferrer" href="'+l.ref+'">'+num(n+1)+'　'+l.by+' · '+l.name+' ↗</a></p>').join(''));
+$('share').onclick=async()=>{let link=reading?readUrl(pageNo):url+'?v=3#'+(mem.quick?'fast':'full');if(navigator.share){try{await navigator.share({title:'晚风邮局 · 15 关互动体验与文字精讲',url:link});return}catch(e){if(e.name==='AbortError')return}}copy(link)};
+$('help').onclick=()=>show('怎么体验这 15 关？','<p>你要打磨一款关于送信的小样。可以按顺序玩，或只选几关。点“文字精讲”能逐关连读，随时切回对应体验。“怎么选方法”可以按问题找关卡。试玩后能看“原来”和“现在”。喜欢就点星号。最后在“我的口令”复制或下载记录。</p><div class="story"><b>这是现场演示</b><p>画面、时间、选择和第 13 关的规则检查在浏览器里运行。剧情和分析是预设示例，不会发送你的输入，也没有执行任何外部插件。演示中的设置值不等同于真实游戏测量结果。</p></div><h3 class="chapterlabel">来源与改编</h3><p class="muted">命令名以斜杠开头的卡片有原版技能。其他卡片来自公开方法或示例。第 10 关借鉴 Nenly 关于真人判断的经验，盲选流程由本课设计。第 14 关参考 xQc 的任务墙和 Thariq 的分工建议。美术和关卡为本站原创。</p><div class="sources"><a href="'+atlas+'">返回大神 AI 图鉴</a><a href="https://x.com/justalexoki/status/2131875571533861066">任务墙参考 ↗</a></div>'+lessons.map((l,n)=>'<p class="tip"><a target="_blank" rel="noopener noreferrer" href="'+l.ref+'">'+num(n+1)+'　'+l.by+' · '+l.name+' ↗</a></p>').join(''));
 if(location.hash==='#fast'){mem.quick=true}if(location.hash==='#full'){mem.quick=false}
 let startLevel=Number(location.hash.slice(1));if(!allIds.includes(startLevel))startLevel=location.hash==='#fast'||location.hash==='#full'?(route().find(n=>!mem.answers[n])||1):mem.last;
-goto(startLevel,false);
+const startRead=requestedReading(location.hash);
+goto(startLevel,false);if(startRead)openRead(startRead,false);
 window.onhashchange=()=>{
- const h=location.hash;
+ const h=location.hash;const bookNum=requestedReading(h);if(bookNum){openRead(bookNum);return}
  if(h==='#fast'||h==='#full'){mode(h==='#fast');return}
  const level=Number(h.slice(1));
- if(allIds.includes(level)&&level!==i)goto(level)
+ if(allIds.includes(level)&&(reading||level!==i))goto(level)
 };
 if(!durable)toast('浏览器未开启本地存储，离开前记得复制。');
 requestAnimationFrame(animate);
